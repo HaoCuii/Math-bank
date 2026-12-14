@@ -1,0 +1,177 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Application of Derivatives Test (2021--2022)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 4 \\ \hline
+2 & & 5 \\ \hline
+3 & & 8 \\ \hline
+4 & & 6 \\ \hline
+5 & & 8 \\ \hline
+6 & & 7 \\ \hline
+7 & & 20 \\ \hline
+8 & & 15 \\ \hline
+Total & & 73 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+If $f'(x) = x^2 + 5e^x - \dfrac{6}{\sqrt{x}}$, find $f(x)$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+The function $f(x) = 2x^3 - 6x^2 + 10x - 4$ has an inflection point at P. Find the coordinates
+of P. \mk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+A rectangle is inscribed in the ellipse $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$. The point
+$(x, y)$ is the vertex of the rectangle that lies in the first quadrant.
+\begin{enumerate}
+  \item Show that the area of the rectangle is $A(x) = \dfrac{4bx}{a}\sqrt{a^2 - x^2}$. \mk{4}
+  \vfill
+  \item Hence, find the value of $x$ that maximizes the area of the rectangle. \mk{4}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Find $\displaystyle\lim_{x \to 0}\frac{\ln(\cos ax)}{\ln(\cos bx)}$. \mk{6}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+The function $f$ is defined as $f(x) = e^{x^2 - 2x}$.
+\begin{enumerate}
+  \item Find $f'$. \mk{2}
+  \vfill
+  \item You are given that the function $y = \dfrac{f(x)}{x - 1}$ has a minimum at $x = a$ where
+        $a > 1$. Find the value of $a$. \mk{6}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+If $f(x) = \dfrac{1}{1 - x}$, prove that $f^{(n)}(x) = \dfrac{n!}{(1 - x)^{n+1}}$. \mk{7}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+Consider the function $f(x) = \dfrac{\ln x}{x}$ where $0 < x < e^2$.
+\begin{enumerate}
+  \item Solve the equation $f'(x) = 0$. \mk{3}
+  \vfill
+  \item Hence, show that $f$ has a local maximum. \mk{2}
+  \vfill
+  \item Write down the range of $f$. \mk{1}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{4}
+  \item Show that there is a point of inflection on $f$ and find its coordinates. \mk{5}
+\end{contparts}
+
+\begin{contparts}{5}
+  \item Sketch the graph of $f$ indicating clearly the asymptote, the $x$-intercept, and the local
+        maximum. \mk{3}
+\end{contparts}
+
+\newpage
+\begin{enumerate}[label={}]
+\item Now consider the functions $g(x) = \dfrac{\ln|x|}{x}$ and $h(x) = \dfrac{\ln|x|}{|x|}$ where
+  $0 < |x| < e^2$.
+  \begin{enumerate}[start=6]
+    \item Sketch the graph of $g$. \mk{3}
+  \end{enumerate}
+\end{enumerate}
+
+\begin{contparts}{7}
+  \item Write down the range of $g$. \mk{1}
+  \vfill
+  \item Find the values of $x$ such that $h(x) > g(x)$. \mk{2}
+  \vfill
+\end{contparts}
+
+% ---------------------------------------------------------------- Q8
+\begin{question}{8}
+Let $f$ be a function with domain $[0,1]$. $f$ has the following properties:
+\begin{enumerate}[label=(\roman*)]
+  \item $f(0) = f(1) = 0$
+  \item $f(a) = 2$ for some $a \in (0,1)$
+  \item $f$ attains its maximum at $x = b$ where $b \in (0,1)$
+  \item $f'$ is continuous on $[0,1]$
+\end{enumerate}
+\begin{enumerate}
+  \item What is the minimum value of $f(b)$? \mk{1}
+  \vfill
+  \item Show that there exists a number $c \in (0,b)$ such that $f'(c) > 2$. \mk{5}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Find a similar inequality for $f'(d)$ where $d \in (b,1)$. \mk{4}
+  \vfill
+  \item Show that there exist two tangents to $f$ such that the point of intersection of the
+        tangents and the $x$-intercepts of the tangents are the three vertices of an equilateral
+        triangle. \mk{5}
+  \vfill
+\end{contparts}
+
+\end{document}

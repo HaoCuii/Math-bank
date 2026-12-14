@@ -1,0 +1,174 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Application of Derivatives Test (2018--2019)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 5 \\ \hline
+2 & & 14 \\ \hline
+3 & & 5 \\ \hline
+4 & & 7 \\ \hline
+5 & & 15 \\ \hline
+6 & & 8 \\ \hline
+7 & & 11 \\ \hline
+Total & & 65 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+Consider the function $f(x) = x - 3x^{\frac{2}{3}}$ where $x > 0$.
+\begin{enumerate}
+  \item Find the $x$-coordinate of the point P where $f'(x) = 0$. \mk{3}
+  \vfill
+  \item Determine if P is a maximum or minimum point. \mk{2}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+Given $f(x) = \dfrac{x^2 - 5x + 4}{x^2 + 5x + 4}$ and $f'(x) = \dfrac{10x^2 - 40}{\left(x^2 + 5x + 4\right)^2}$.
+\begin{enumerate}
+  \item Find the equations of all asymptotes of $f$. \mk{4}
+  \vfill
+  \item Find the $x$ and $y$ intercepts. \mk{2}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Find the coordinates of the local maximum. \mk{2}
+  \vfill
+  \item Find the coordinates of the local minimum. \mk{2}
+  \vfill
+\end{contparts}
+
+\begin{contparts}{5}
+  \item Using the information found above, sketch the graph of $f$. \mk{3}
+  \vfill\vfill
+  \item Hence, state the number of inflection points on the graph. \mk{1}
+  \vfill
+\end{contparts}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+Show that Newton's method yields the formula $x_{n+1} = 2x_n - a(x_n)^2$ for approximating the
+reciprocal of a non-zero number $a$. \mk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Consider the function $f$ with domain $x \in \mathbb{R}$. If $f(0) = 0$ and
+$f'(x) = \dfrac{1}{1 + e^{-f(x)}}$, show that $f(100) < 100$. \mk{7}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+Particle A moves along a line, starting from $\mathrm{O_A}$, such that its velocity in metres per
+second for $0 \le t \le 9$ is given by
+\[ v_A = -\frac{1}{2}t^2 + 3t + \frac{3}{2}. \]
+Particle B moves along a line, starting from $\mathrm{O_B}$, such that its velocity in metres per
+second for $0 \le t \le 9$ is given by
+\[ v_B = e^{0.2t}. \]
+\begin{enumerate}
+  \item Find the maximum value of $v_A$, justifying that it is a maximum. \mk{5}
+\end{enumerate}
+\end{question}
+
+\newpage
+\begin{enumerate}[label={}]
+\item
+  \begin{enumerate}[start=2]
+    \item Find the acceleration of B when $t = 4$. \mk{3}
+  \end{enumerate}
+  \vfill
+  The displacements of A and B from $\mathrm{O_A}$ and $\mathrm{O_B}$ respectively, at time $t$
+  are $s_A$ metres and $s_B$ metres. When $t = 0$, $s_A = 0$, and $s_B = 5$.
+  \begin{enumerate}[start=3]
+    \item Find an expression for $s_A$ and for $s_B$, giving your answers in terms of $t$. \mk{7}
+  \end{enumerate}
+  \vfill
+\end{enumerate}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+A given circle has fixed radius $R$. A second circle is drawn so that its centre lies on the given
+circle. Let $s$ be the length of the arc of the second circle that lies inside the given circle.
+Show that $s$ is a maximum when a suitable angle $\theta$ satisfies the equation
+$\theta = \cot\theta$. \mk{8}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+The function $f$ is defined by $f(x) = e^{px}(x + 1)$, where $p \in \mathbb{R}$.
+\begin{enumerate}
+  \item Show that $f'(x) = e^{px}\left(p(x+1) + 1\right)$. \mk{1}
+  \vfill
+  \item Use mathematical induction to prove that
+        $f^{(n)}(x) = p^{n-1}e^{px}\left(p(x+1) + n\right)$, $n \in \mathbb{Z}^+$. \mk{6}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item When $p = \sqrt{3}$, there is a minimum point and a point of inflection of the graph of
+        $f$. Find the exact value of the $x$-coordinate of
+        \begin{enumerate}
+          \item the minimum point. \mk{2}
+          \vfill
+          \item the point of inflection. \mk{2}
+          \vfill
+        \end{enumerate}
+\end{contparts}
+
+\end{document}

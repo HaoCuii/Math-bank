@@ -1,0 +1,136 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Application of Derivatives Test (2014--2015)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 4 \\ \hline
+2 & & 11 \\ \hline
+3 & & 6 \\ \hline
+4 & & 5 \\ \hline
+5 & & 15 \\ \hline
+6 & & 8 \\ \hline
+7 & & 10 \\ \hline
+Total & & 59 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+An astronaut on the moon throws a ball vertically upwards. The height, $s$ metres, of the ball
+after $t$ seconds is given by the equation $s = 40t + \dfrac{1}{2}at^2$, where $a$ is a constant.
+If the ball reaches its maximum height when $t = 25$ seconds, find the value of $a$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+Let $f(x) = \sqrt{\dfrac{x}{1-x}}$, $0 < x < 1$.
+\begin{enumerate}
+  \item Show that $f'(x) = \dfrac{1}{2}x^{-\frac{1}{2}}(1-x)^{-\frac{3}{2}}$ and deduce that $f$ is
+        an increasing function. \mk{5}
+  \vfill
+  \item Show that the curve $y = f(x)$ has one point of inflection, and find its coordinates. \mk{6}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+Given that $f(0) = 0$ and $1 \le f'(x) \le 2$ for all $x$, show that if $x > 0$ then
+$x \le f(x) \le 2x$. \mk{6}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Show that Newton's method yields the formula
+\[
+  x_{n+1} = \frac{1}{k}\left[(k-1)x_n + \frac{a}{(x_n)^{k-1}}\right]
+\]
+for approximating the $k$th root of the positive number $a$. \mk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+The function $f$ is defined by $f(x) = e^x \sin x$.
+\begin{enumerate}
+  \item Show that $f''(x) = 2e^x \sin\left(x + \dfrac{\pi}{2}\right)$. \mk{3}
+  \vfill
+  \item Obtain a similar expression for $f^{(4)}(x)$. \mk{4}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Find an expression for $f^{(2n)}(x)$, $n \in \mathbb{Z}^+$, and prove your conjecture
+        using mathematical induction. \mk{8}
+\end{contparts}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+A cylindrical can is to be constructed so that it has a volume of $125$~cm$^3$. The top and bottom
+are to be cut from squares of metal and the curved side is to be formed by bending a rectangular
+sheet of metal to match the ends. What radius and height will minimize the total amount of
+material required for the two squares and the rectangle? \mk{8}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+The first and second derivatives of the function $f(x) = \dfrac{x^2}{(x-2)^2}$ are:
+\[
+  f'(x) = \frac{-4x}{(x-2)^3} \quad \text{and} \quad f''(x) = \frac{8(x+1)}{(x-2)^4}.
+\]
+Graph $f(x)$. On your graph label the coordinates of all critical points as well as inflection
+points. Give the equations of any asymptotes. Clearly indicate where the function is increasing,
+decreasing, concave up and concave down. \mk{10}
+\end{question}
+
+\end{document}

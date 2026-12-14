@@ -1,0 +1,189 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Application of Derivatives Test (2016--2017)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 5 \\ \hline
+2 & & 5 \\ \hline
+3 & & 8 \\ \hline
+4 & & 6 \\ \hline
+5 & & 9 \\ \hline
+6 & & 8 \\ \hline
+7 & & 21 \\ \hline
+Total & & 62 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+Consider the functions $f(x) = (\ln x)^2$, $x > 1$ and $g(x) = \ln\left(f(x)\right)$, $x > 1$.
+\begin{enumerate}
+  \item Find $f'(x)$. \mk{2}
+  \vfill
+  \item Find $g'(x)$. \mk{2}
+  \vfill
+  \item Hence, show that $g(x)$ is increasing on $\left]1, \infty\right[$. \mk{1}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+Let $f : x \mapsto e^{\sin x}$.
+\begin{enumerate}
+  \item Find $f'(x)$. \mk{2}
+\end{enumerate}
+\vfill
+There is a point of inflexion on the graph of $f$, for $0 < x < 1$.
+\begin{enumerate}[start=2]
+  \item Write down, but do not solve, an equation in terms of $x$, that would allow you to find
+        the value of $x$ at this point of inflexion. \mk{3}
+\end{enumerate}
+\vfill
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+Graph $f(x) = xe^{-2x}$ given $f'(x) = e^{-2x}(1 - 2x)$ and $f''(x) = 4e^{-2x}(x - 1)$. \mk{8}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Show that Newton's method yields the formula
+\[
+  x_{n+1} = \frac{1}{k}\left[(k-1)x_n + \frac{a}{(x_n)^{k-1}}\right]
+\]
+for approximating the $k$th root of the positive number $a$. \mk{6}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+\begin{enumerate}
+  \item Given that $f(x) = \ln x$, use the mean value theorem to show that, for $0 < a < b$,
+        \[ \frac{b-a}{b} < \ln\frac{b}{a} < \frac{b-a}{a}. \]
+        \mk{7}
+  \vfill
+  \item Hence show that $\ln 1.2$ lies between $\dfrac{1}{m}$ and $\dfrac{1}{n}$, where $m$, $n$
+        are consecutive positive integers to be determined. \mk{2}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+If $u$ is a function of $x$, use mathematical induction to prove that
+$\dfrac{\dd}{\dd x}u^n = nu^{n-1}\dfrac{\dd u}{\dd x}$ for $n \in \mathbb{Z}^+$. \mk{8}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+Points A, B and T lie on a line on an indoor soccer field. The goal, [AB], is $2$ metres wide.
+A player situated at point P kicks a ball at the goal. [PT] is perpendicular to (AB) and is
+$6$ metres from a parallel line through the centre of [AB]. Let PT be $x$ metres and let
+$\alpha = \angle\mathrm{APB}$. Assume that the ball travels along the floor.
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm, y=0.85cm, >=Stealth]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2,0);
+  \coordinate (T) at (7,0);
+  \coordinate (P) at (7,-5);
+  % goal line and dashed centre line
+  \draw (-0.8,0) -- (9,0);
+  \draw[dashed] (1,0) -- (1,-5);
+  % PT with right angle
+  \draw (T) -- (P);
+  \draw (T) ++(-0.3,0) -- ++(0,-0.3) -- ++(0.3,0);
+  % lines to the posts
+  \draw (P) -- (A);
+  \draw (P) -- (B);
+  % angle alpha at P
+  \draw (P) ++(135:2) arc[start angle=135, end angle={180-atan(5/7)}, radius=2];
+  \node at ($(P)+(140:2.5)$) {$\alpha$};
+  % labels
+  \node[above] at (A) {A};
+  \node[above] at (B) {B};
+  \node[above] at (T) {T};
+  \node[right] at (P) {P};
+  \node[right] at (7,-2.5) {$x$\,m};
+  \draw[<->] (0,0.75) -- (2,0.75) node[midway, above] {$2$\,m};
+  \draw[<->] (1,-5.5) -- (7,-5.5) node[midway, above] {$6$\,m};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Find the value of $\alpha$ when $x = 10$. \mk{4}
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{2}
+  \item Show that $\tan\alpha = \dfrac{2x}{x^2 + 35}$. \mk{4}
+\end{contparts}
+
+\newpage
+\begin{enumerate}[label={}]
+\item The maximum of $\tan\alpha$ gives the maximum for $\alpha$.
+  \begin{enumerate}[start=3]
+    \item Find $\dfrac{\dd}{\dd x}\tan\alpha$. \mk{3}
+    \vfill
+    \item Hence or otherwise find the value of $\alpha$ such that $\dfrac{\dd}{\dd x}\tan\alpha = 0$. \mk{4}
+    \vfill
+  \end{enumerate}
+\end{enumerate}
+
+\begin{contparts}{5}
+  \item Find $\dfrac{\dd^2}{\dd x^2}\tan\alpha$ and hence show that the value of $\alpha$ does not
+        exceed $\arctan\dfrac{1}{5}$. \mk{6}
+\end{contparts}
+
+\end{document}

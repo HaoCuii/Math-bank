@@ -1,0 +1,118 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Derivatives Test (2014--2015)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 3 \\ \hline
+2 & & 5 \\ \hline
+3 & & 4 \\ \hline
+4 & & 4 \\ \hline
+5 & & 5 \\ \hline
+6 & & 9 \\ \hline
+7 & & 7 \\ \hline
+8 & & 8 \\ \hline
+Total & & 45 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+Find $f'(x)$ for $f(x) = x^3 \tan x$. \mk{3}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+Find the equation of the tangent to $x^2 + 4xy + y^2 = 13$ at the point $(2,1)$. \mk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+Show that $\dfrac{\dd}{\dd x}\left(\dfrac{\sec x}{1+\tan x}\right) = \dfrac{\sin x - \cos x}{(\sin x + \cos x)^2}$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Find $f'(x)$ for $f(x) = \arctan\sqrt{x^2 - 1}$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+Find $\dfrac{\dd y}{\dd x}$ for $y = x^{\left(e^x\right)}$ where $x > 0$. \mk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+Find the slope(s) of the tangent(s) to $y = x^2$ that pass through the point $(a,b)$ and, by
+considering restrictions on $a$ and $b$, give a geometrical interpretation of the results. \mk{9}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+Take $f(x) = \ln(x+1)$. Let $f^{(n)}(x)$ be the $n$th derivative of $f(x)$. Use mathematical
+induction to prove that
+\[
+  f^{(n)}(x) = \frac{(-1)^{n-1}(n-1)!}{(1+x)^n} \quad \text{for } n \in \mathbb{Z}^+.
+\]
+\mk{7}
+\end{question}
+
+% ---------------------------------------------------------------- Q8
+\begin{question}{8}
+Two ships that are initially $6$~m apart are attached by a cable. The attachment points on the
+ships are at the surface of the water. The cable that connects them passes through a pulley that
+is $4$~m below the surface of the water and halfway between the two ships. If one ship starts
+moving away from the other at a rate of $1$~m/min, how fast is the other ship moving after
+$1$~minute? You do not need to simplify your answer. \mk{8}
+\end{question}
+
+\end{document}

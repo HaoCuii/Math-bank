@@ -1,0 +1,168 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Derivatives Test (2020--2021)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 3 \\ \hline
+2 & & 4 \\ \hline
+3 & & 6 \\ \hline
+4 & & 8 \\ \hline
+5 & & 14 \\ \hline
+6 & & 8 \\ \hline
+7 & & 14 \\ \hline
+8 & & 8 \\ \hline
+9 & & 10 \\ \hline
+Total & & 75 \\ \hline
+\end{tabular}
+\end{center}
+
+% NOTE: the source scan only had Q1 and Q2 typed out without marks. The marks used here (3 and 4)
+% come from the identical questions in the 2014-2015 test (x^3 tan x: 3 marks; arctan sqrt(x^2-1): 4 marks).
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+Find $f'(x)$ for $f(x) = x^2 \ln x$. \mk{3}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+Find $f'(x)$ for $f(x) = \arctan\sqrt{x^2 - 1}$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+We are given that triangle $ABC$ is isosceles with $AB = 10$ and $AC = BC$. Vertex $C$ is moving
+perpendicular to $AB$ at a rate of $2$~cm\,s$^{-1}$. Find the rate of change of angle $BAC$ when
+the triangle is equilateral. \mk{6}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Consider the curve $x^2 - xy + y^2 = 9$. Show that $y'' = -\dfrac{54}{(2y - x)^3}$. \mk{8}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+Consider the functions $f(x) = \dfrac{x}{\sin x + 1}$ and $g(x) = \dfrac{x}{2}$.
+\begin{enumerate}
+  \item Find the $x$-coordinates of the points of intersection of $f$ and $g$. \mk{4}
+  \vfill
+  \item Find $g'(x)$. \mk{1}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Find $f'(x)$. \mk{3}
+  \vfill
+  \item Show that $g$ is tangent to $f$ at every point of intersection except for $x = 0$. \mk{6}
+  \vfill
+\end{contparts}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+An ice cube melts at a rate proportional to its surface area. As the ice melts it retains its
+cubical shape. Let the length of the side of the cube, at time $t$, be $x(t)$.
+\begin{enumerate}
+  \item Write down an equation for the volume, $V(t)$, in terms of $x(t)$. \mk{1}
+  \vfill
+  \item Show that the rate of change of the side length is constant. \mk{5}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item If $x(1) = 10$ and $x(3) = 7$, find the time at which the cube has completely melted. \mk{2}
+\end{contparts}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+Let $f(x) = \dfrac{e^{2x} + 1}{e^x - 2}$.
+\begin{enumerate}
+  \item Find the equations of the horizontal and vertical asymptotes of the curve $y = f(x)$. \mk{4}
+  \vfill
+  \item Find $f'(x)$. \mk{4}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Show that the curve has exactly one point where its tangent is horizontal. \mk{6}
+\end{contparts}
+
+% ---------------------------------------------------------------- Q8
+\begin{question}{8}
+Suppose that the function $f$ is twice differentiable. Also assume that $f^{-1}(x)$ exists and is
+differentiable.
+\begin{enumerate}
+  \item Show that $\dfrac{\dd}{\dd x}f^{-1}(x) = \dfrac{1}{f'\left(f^{-1}(x)\right)}$. \mk{4}
+  \vfill
+  \item Find an expression for $\dfrac{\dd^2}{\dd x^2}f^{-1}(x)$. \mk{4}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q9
+\begin{question}{9}
+Use mathematical induction to prove:
+\[
+  \frac{\dd^n}{\dd x^n}\left[x^{n-1} f\!\left(\frac{1}{x}\right)\right]
+  = \frac{(-1)^n}{x^{n+1}} f^{(n)}\!\left(\frac{1}{x}\right) \quad \text{where } n \in \mathbb{Z}^+.
+\]
+\mk{10}
+
+(Hint: The Leibniz rule for derivatives is
+$\dfrac{\dd^n}{\dd x^n}\big(f(x)g(x)\big) = \displaystyle\sum_{k=0}^{n}\binom{n}{k} f^{(n-k)}(x)\, g^{(k)}(x)$.)
+\end{question}
+
+\end{document}

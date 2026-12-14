@@ -1,0 +1,170 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Application of Derivatives Test (2020--2021)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 4 \\ \hline
+2 & & 11 \\ \hline
+3 & & 7 \\ \hline
+4 & & 17 \\ \hline
+5 & & 8 \\ \hline
+6 & & 30 \\ \hline
+Total & & 77 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+If $f'(x) = x^3 + 3\sqrt{x} - \dfrac{4}{x^2}$, find $f(x)$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+Let $f(x) = \sqrt{\dfrac{x}{1-x}}$, $0 < x < 1$.
+\begin{enumerate}
+  \item Show that $f'(x) = \dfrac{1}{2}x^{-\frac{1}{2}}(1-x)^{-\frac{3}{2}}$ and deduce that $f$ is
+        an increasing function. \mk{5}
+  \vfill
+  \item Show that the curve $y = f(x)$ has one point of inflection and find its coordinates. \mk{6}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+An open topped cylindrical container is to have a volume of $250$~cm$^3$. The material for the
+bottom costs $4$~cents/cm$^2$ and the material for the curved side costs $2$~cents/cm$^2$.
+\begin{enumerate}
+  \item Show that the cost, $C$, as a function of the radius, $r$, is:
+        \[ C = 4\pi r^2 + \frac{1000}{r}. \]
+        \mk{4}
+  \vfill
+  \item Hence, find the radius of the container that minimizes the cost. \mk{3}
+  \vfill
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+Consider the function $f(x) = \dfrac{x^3}{x^2 - 1}$.
+\begin{enumerate}
+  \item Write down the equations of the vertical asymptotes. \mk{2}
+  \vfill
+  \item Show that $y = x$ is an oblique asymptote. \mk{3}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Given that $f'(x) = \dfrac{x^2\left(x^2 - 3\right)}{\left(x^2 - 1\right)^2}$, find the
+        coordinates of any local maximum or minimum points. \mk{5}
+  \vfill
+  \item Given that $f''(x) = \dfrac{2x\left(x^2 + 3\right)}{\left(x^2 - 1\right)^3}$, find the
+        coordinates of any points of inflection. \mk{3}
+  \vfill
+\end{contparts}
+
+\begin{contparts}{5}
+  \item Sketch the graph of $f$. \mk{4}
+\end{contparts}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+Use the Mean Value Theorem to prove that for $x > 0$:
+\[
+  \frac{1}{2\sqrt{x+1}} < \sqrt{x+1} - \sqrt{x} < \frac{1}{2\sqrt{x}}.
+\]
+\mk{8}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+\begin{enumerate}
+  \item Show that Newton's method to find the square root of a number $a$, where
+        $a \in \mathbb{R}^+$, leads to the iterative formula
+        $x_{n+1} = \dfrac{1}{2}\left(x_n + \dfrac{a}{x_n}\right)$.
+        \quad (Newton's method formula is $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$.) \mk{4}
+  \vfill
+  \item Given that $x_1 > 0$, prove that $x_n > 0$ $\forall n \in \mathbb{Z}^+$. \mk{5}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Show that $x_{n+1} - \sqrt{a} = \dfrac{1}{2x_n}\left(x_n - \sqrt{a}\right)^2$. \mk{3}
+  \vfill
+  \item Hence, explain why $x_{n+1} \ge \sqrt{a}$ $\forall n \ge 1$. \mk{3}
+  \vfill
+\end{contparts}
+
+\begin{contparts}{5}
+  \item Explain the result in part (d) geometrically. \mk{4}
+  \vfill
+  \item Using part (c) show that $x_{n+1} - \sqrt{a} \le \dfrac{1}{2}\left(x_n - \sqrt{a}\right)$
+        for $n \ge 2$. \mk{4}
+  \vfill
+\end{contparts}
+
+\begin{contparts}{7}
+  \item Hence, explain why $x_n - \sqrt{a} \le \left(\dfrac{1}{2}\right)^{n-2}\left(x_2 - \sqrt{a}\right)$. \mk{3}
+  \vfill
+  \item Find $\displaystyle\lim_{n \to \infty}\left(\frac{1}{2}\right)^{n-2}\left(x_2 - \sqrt{a}\right)$. \mk{2}
+  \vfill
+  \item Hence, find $\displaystyle\lim_{n \to \infty} x_n$. \mk{2}
+
+        \textit{Congratulations! You have just proven that Newton's method converges to the
+        appropriate value in this case.}
+  \vfill
+\end{contparts}
+
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{contparts}{k} ... \end{contparts} : later parts of a question on a new page
+\newenvironment{contparts}[1]{\newpage\begin{enumerate}[label={}]\item
+  \begin{enumerate}[start=#1]}{\end{enumerate}\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Application of Derivatives Test (2019--2020)\par}
+\end{center}
+\vspace{1.5em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\infoline{Parent/Guardian Signature:}
+\vspace{1.5em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.5em]
+  \item Fill in the information above.
+  \item Please do not open the examination booklet until you are told to do so.
+  \item Full marks will not be awarded unless appropriate work is shown.
+  \item Calculators are not permitted.
+  \item All answers must be exact unless otherwise stated.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 5 \\ \hline
+2 & & 4 \\ \hline
+3 & & 6 \\ \hline
+4 & & 6 \\ \hline
+5 & & 14 \\ \hline
+6 & & 17 \\ \hline
+7 & & 14 \\ \hline
+Total & & 66 \\ \hline
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------- Q1
+\begin{question}{1}
+Given that the graph of $y = x^3 - 6x^2 + kx - 4$ has exactly one point at which the gradient is
+zero, find the value of $k$. \mk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+An astronaut on the moon throws a ball vertically upwards. The height, $s$ metres, of the ball
+after $t$ seconds is given by the equation $s = 40t + \dfrac{1}{2}at^2$, where $a$ is a constant.
+If the ball reaches its maximum height when $t = 25$ seconds, find the value of $a$. \mk{4}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+$f'(x) = ax^2 + bx$, where $a$ and $b$ are constants. Find $f(x)$ given that $f(-1) = -2$,
+$f(0) = 1$, and $f(1) = 4$. \mk{6}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+A rectangle has one side lying on the $x$-axis, another side on the $y$-axis, and one vertex, $P$,
+lying on the curve $y = ae^{-x}$ where $a > 0$. Find the $x$-coordinate of $P$ that minimizes the
+perimeter of the rectangle. \mk{6}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+A function $f$ is defined by $f(x) = x\sqrt{9 - x^2} + 2\arcsin\dfrac{x}{3}$.
+\begin{enumerate}
+  \item Write down the domain of $f$. \mk{2}
+  \vfill
+  \item Find $f'(x)$. \mk{5}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{3}
+  \item Show that $f''(x) = \dfrac{x\left(2x^2 - 25\right)}{\left(9 - x^2\right)^{\frac{3}{2}}}$. \mk{4}
+  \vfill
+  \item Hence, justify that $f$ has a point of inflection at $x = 0$ but not at
+        $x = \pm\dfrac{5}{\sqrt{2}}$. \mk{3}
+  \vfill
+\end{contparts}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+Consider the function $f(x) = x - \arctan x$, where $x \in \mathbb{R}$.
+\begin{enumerate}
+  \item Find $f(-1)$ and $f\left(-\sqrt{3}\right)$. \mk{2}
+  \vfill
+  \item Show that $f$ is an odd function. \mk{2}
+  \vfill
+  \item Show that $x - \dfrac{\pi}{2} < f(x) < x + \dfrac{\pi}{2}$. \mk{2}
+  \vfill
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{4}
+  \item Find expressions for $f'(x)$ and $f''(x)$. Hence describe the behaviour of the graph of
+        $f$ at the origin and justify your answer. \mk{8}
+\end{contparts}
+
+\begin{contparts}{5}
+  \item Sketch a graph of $f$ clearly showing the asymptotes. \mk{3}
+\end{contparts}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+Consider the inequality $(1 + x)^n > 1 + nx$ where $x > 0$, $n \in \mathbb{N}$ and $n \ge 2$.
+\begin{enumerate}
+  \item Use mathematical induction to prove the inequality. \mk{8}
+\end{enumerate}
+\end{question}
+
+\begin{contparts}{2}
+  \item Use the Mean Value Theorem to prove the inequality.
+        \quad (Hint: let $f(x) = (1 + x)^n$.) \mk{6}
+\end{contparts}
+
+\end{document}
