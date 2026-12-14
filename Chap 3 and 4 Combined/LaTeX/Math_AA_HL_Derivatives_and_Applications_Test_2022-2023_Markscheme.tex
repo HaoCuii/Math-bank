@@ -1,0 +1,288 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{needspace}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+
+% ---- markscheme format -------------------------------------------------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\AG}{\textit{AG}}
+% \ml{working}{marks} : one line of working, mark codes on the right
+\newcommand{\ml}[2]{\par\noindent
+  \begin{minipage}[t]{0.80\linewidth}\raggedright #1\end{minipage}\hfill
+  \begin{minipage}[t]{0.17\linewidth}\raggedleft\textbf{#2}\end{minipage}\par\vspace{7pt}}
+% \tot{n} : part / question total
+\newcommand{\tot}[1]{\par\noindent\hfill\textbf{[#1~mark\ifnum#1=1\else s\fi]}\par\vspace{10pt}}
+% \note{...} : examiner note
+\newcommand{\note}[1]{\par\noindent\hspace*{1.5em}\begin{minipage}[t]{0.88\linewidth}\small
+  \textit{Note:} #1\end{minipage}\par\vspace{7pt}}
+% \qhead{n}{marks}{question text}
+\newcommand{\qhead}[3]{\par\needspace{9\baselineskip}\vspace{12pt}\noindent{\large\bfseries Question #1}\hfill
+  \textbf{(#2 marks)}\par\vspace{-4pt}\noindent\rule{\linewidth}{0.6pt}\par\vspace{2pt}
+  {\color{black!70}\small\itshape #3\par}\vspace{8pt}}
+\newcommand{\parthead}[2]{\par\needspace{5\baselineskip}\vspace{4pt}\noindent\textbf{(#1)}\enspace{\color{black!70}\small\itshape #2}\par\vspace{6pt}}
+\newcommand{\method}[1]{\par\noindent\underline{\textsc{#1}}\par\vspace{5pt}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries IB Mathematics Analysis and Approaches HL\\[2pt]
+Derivatives \& Applications Test (2022--2023)\\[6pt]
+\Large Markscheme\par}
+\vspace{4pt}
+Total: 78 marks
+\end{center}
+\vspace{0.6em}
+
+\noindent\fbox{\begin{minipage}{0.97\linewidth}\small
+\textbf{Abbreviations}\\[3pt]
+\textbf{M}\enspace Marks awarded for attempting to use a valid \textbf{Method}.\\
+\textbf{A}\enspace Marks awarded for an \textbf{Answer} or for \textbf{Accuracy}; often dependent on the preceding \textbf{M} mark.\\
+\textbf{R}\enspace Marks awarded for clear \textbf{Reasoning}.\\
+\textbf{AG}\enspace \textbf{Answer Given} in the question, so no marks are awarded for it.\\
+\textbf{FT}\enspace \textbf{Follow Through}: allow marks for correct work that uses an earlier wrong answer.\\[3pt]
+Accept equivalent forms and correct alternative methods unless a note says otherwise. Answers must
+be exact, as the paper says.
+\end{minipage}}
+
+% ================================================================ Q1
+\qhead{1}{3}{If $f(x) = x^3\sec x$, find $f'(x)$.}
+
+\ml{Attempt at the product rule}{M1}
+\ml{$f'(x) = 3x^2\sec x + x^3\sec x\tan x$}{A1A1}
+\note{Award \textbf{A1} for $3x^2\sec x$ and \textbf{A1} for $x^3\sec x\tan x$. Accept
+$x^2\sec x\,(3 + x\tan x)$ or $\tfrac{3x^2}{\cos x} + \tfrac{x^3\sin x}{\cos^2 x}$.}
+\tot{3}
+
+% ================================================================ Q2
+\qhead{2}{6}{For $f(x) = x^3 + 3x^2 - 9x - 1$, find the intervals of increase and decrease.}
+
+\ml{$f'(x) = 3x^2 + 6x - 9$}{A1}
+\ml{Set $f'(x) = 0$: \quad $3(x^2 + 2x - 3) = 3(x + 3)(x - 1) = 0$}{M1}
+\ml{$x = -3$, \ $x = 1$}{A1}
+\ml{Test the sign of $f'$ in each interval, or draw a sign diagram, for example\\[3pt]
+  $f'(-4) = 15 > 0,\quad f'(0) = -9 < 0,\quad f'(2) = 15 > 0$}{M1}
+\ml{Increasing on $(-\infty, -3)$ and $(1, \infty)$, that is $x < -3$ or $x > 1$}{A1}
+\ml{Decreasing on $(-3, 1)$, that is $-3 < x < 1$}{A1}
+\note{Accept closed endpoints, such as $x \le -3$. Accept a correct argument from the shape of
+the parabola $y = f'(x)$ in place of test values. Do not award the last two \textbf{A1} marks for
+critical values found without any test of the sign of $f'$.}
+\tot{6}
+
+% ================================================================ Q3
+\qhead{3}{6}{Find the equation of the tangent to $y = \dfrac{2x+3}{3x-2}$ at the point $(1, 5)$.}
+
+\ml{Attempt at the quotient rule (or the product rule on $(2x+3)(3x-2)^{-1}$)}{M1}
+\ml{$\displaystyle \frac{\dd y}{\dd x} = \frac{2(3x-2) - 3(2x+3)}{(3x-2)^2}$}{A1}
+\ml{$\displaystyle \phantom{\frac{\dd y}{\dd x}} = \frac{-13}{(3x-2)^2}$}{A1}
+\ml{Substitute $x = 1$}{M1}
+\ml{Gradient $m = -13$}{A1}
+\ml{$y - 5 = -13(x - 1)$ \quad $\Rightarrow$ \quad $y = -13x + 18$}{A1}
+\note{Accept the answer in any correct linear form, such as $13x + y - 18 = 0$. \textbf{FT} the
+final \textbf{A1} from their gradient.}
+\tot{6}
+
+% ================================================================ Q4
+\qhead{4}{5}{If $f'(x) = \dfrac{5x^2 - 3x + 1}{\sqrt{x}}$ and $f(4) = 54$, find $f(x)$.}
+
+\ml{$f'(x) = 5x^{3/2} - 3x^{1/2} + x^{-1/2}$}{M1}
+\ml{$f(x) = 2x^{5/2} - 2x^{3/2} + 2x^{1/2} + C$}{A2}
+\note{Award \textbf{A1} if two of the three terms are correct. The constant $C$ may appear at
+this step or the next.}
+\ml{Use $f(4) = 54$: \quad $2(32) - 2(8) + 2(2) + C = 54 \ \Rightarrow\ 52 + C = 54 \ \Rightarrow\ C = 2$}{M1}
+\ml{$f(x) = 2x^{5/2} - 2x^{3/2} + 2\sqrt{x} + 2$}{A1}
+\note{Do not award the \textbf{M1} for $f(4) = 54$ if the candidate did not include a constant of
+integration.}
+\tot{5}
+
+% ================================================================ Q5
+\qhead{5}{7}{A plane flies towards an observer at a constant altitude of $3$\,km. When the angle of
+elevation is $\frac{\pi}{3}$, it is changing at $\frac{1}{60}$ rad\,s$^{-1}$. Find the rate of change of
+the horizontal distance.}
+
+Let $x$ be the horizontal distance (km) and $\theta$ the angle of elevation.
+\vspace{6pt}
+
+\ml{$\tan\theta = \dfrac{3}{x}$ \quad (or $x = 3\cot\theta$)}{M1A1}
+\note{\textbf{M1} for any relationship that links $x$ and $\theta$, \textbf{A1} for a correct one.}
+\ml{Differentiate implicitly with respect to $t$:\\[4pt]
+  $\displaystyle \sec^2\theta\,\frac{\dd\theta}{\dd t} = -\frac{3}{x^2}\,\frac{\dd x}{\dd t}$
+  \quad $\Big($or $\displaystyle \frac{\dd x}{\dd t} = -3\csc^2\theta\,\frac{\dd\theta}{\dd t}\Big)$}{M1A1}
+\ml{When $\theta = \frac{\pi}{3}$: \quad $x = \sqrt{3}$, \ $\sec^2\theta = 4$ \quad (or $\csc^2\theta = \frac{4}{3}$)}{A1}
+\ml{$\displaystyle 4\cdot\frac{1}{60} = -\frac{3}{3}\,\frac{\dd x}{\dd t}$
+  \quad (or $\displaystyle \frac{\dd x}{\dd t} = -3\cdot\frac{4}{3}\cdot\frac{1}{60}$)}{M1}
+\ml{$\displaystyle \frac{\dd x}{\dd t} = -\frac{1}{15}$ km\,s$^{-1}$, so the horizontal distance is
+  decreasing at $\frac{1}{15}$ km\,s$^{-1}$}{A1}
+\note{$\frac{\dd\theta}{\dd t}$ is positive because the angle grows as the plane approaches. If the
+answer is $+\frac{1}{15}$, the candidate must state that the distance is \emph{decreasing} to earn
+the final \textbf{A1}. Accept $-\frac{200}{3}$ m\,s$^{-1}$. Units are required for the final \textbf{A1}.}
+\tot{7}
+
+% ================================================================ Q6
+\qhead{6}{8}{$s(t) = -\dfrac{e^{-3t}(\sin 6t + 2\cos 6t)}{15}$, \ $0 \le t \le \frac{\pi}{2}$.
+Find the maximum displacement of the particle.}
+
+\ml{Attempt at the product rule}{M1}
+\ml{$\displaystyle s'(t) = -\frac{1}{15}\Big[\,-3e^{-3t}(\sin 6t + 2\cos 6t) + e^{-3t}(6\cos 6t - 12\sin 6t)\Big]$}{A1A1}
+\note{\textbf{A1} for the term from differentiating $e^{-3t}$ and \textbf{A1} for the term from
+differentiating $\sin 6t + 2\cos 6t$.}
+\ml{$\displaystyle s'(t) = -\frac{1}{15}e^{-3t}(-15\sin 6t) = e^{-3t}\sin 6t$}{A1}
+\ml{$s'(t) = 0 \ \Rightarrow\ \sin 6t = 0$ \quad (since $e^{-3t} \neq 0$)}{M1}
+\ml{$t = 0,\ \frac{\pi}{6},\ \frac{\pi}{3},\ \frac{\pi}{2}$}{A1}
+\note{Award this \textbf{A1} if at least $t = \frac{\pi}{6}$ is found.}
+\ml{Justify that $t = \frac{\pi}{6}$ gives the maximum, for example:\\[3pt]
+  $s' > 0$ for $0 < t < \frac{\pi}{6}$ and $s' < 0$ for $\frac{\pi}{6} < t < \frac{\pi}{3}$, and
+  $s\!\left(\frac{\pi}{2}\right) = \frac{2}{15}e^{-3\pi/2} < s\!\left(\frac{\pi}{6}\right)$\\[3pt]
+  \emph{or} evaluate $s$ at every candidate:
+  $s(0) = -\frac{2}{15},\ s\!\left(\frac{\pi}{6}\right) = \frac{2}{15}e^{-\pi/2},\
+   s\!\left(\frac{\pi}{3}\right) = -\frac{2}{15}e^{-\pi},\ s\!\left(\frac{\pi}{2}\right) = \frac{2}{15}e^{-3\pi/2}$}{R1}
+\ml{Maximum displacement $\displaystyle = s\!\left(\frac{\pi}{6}\right) = \frac{2}{15}e^{-\pi/2}
+  \ \left(= \frac{2}{15e^{\pi/2}}\right)$}{A1}
+\note{The intended answer is the greatest value of $s(t)$. A candidate who reads ``maximum
+displacement'' as the greatest distance from the origin, $|s|$, gets $|s(0)| = \frac{2}{15}$ at
+$t = 0$. The teacher may choose to award the \textbf{R1A1} if this reading is stated clearly and the
+endpoint is compared with the other candidates.}
+\tot{8}
+
+% ================================================================ Q7
+\qhead{7}{7}{Use mathematical induction to prove that $\displaystyle\lim_{x\to\infty}\frac{x^n}{2^x} = 0$,
+where $n \in \mathbb{N}$.}
+
+\ml{\textbf{Base case.} $n = 0$: \ $\displaystyle\lim_{x\to\infty}\frac{1}{2^x} = 0$ since $2^x \to \infty$,
+  so the statement is true for $n = 0$}{A1}
+\note{Also accept the base case $n = 1$:
+$\displaystyle\lim_{x\to\infty}\frac{x}{2^x} = \lim_{x\to\infty}\frac{1}{2^x\ln 2} = 0$ by
+L'H\^{o}pital's rule.}
+\ml{\textbf{Assume} the statement is true for $n = k$, that is
+  $\displaystyle\lim_{x\to\infty}\frac{x^k}{2^x} = 0$}{M1}
+\note{Do not award this \textbf{M1} for ``let $n = k$''. The assumption must be clear.}
+\ml{Consider $n = k+1$: \ $\displaystyle\lim_{x\to\infty}\frac{x^{k+1}}{2^x}$, which has the form
+  $\dfrac{\infty}{\infty}$, so L'H\^{o}pital's rule applies}{M1}
+\ml{$\displaystyle = \lim_{x\to\infty}\frac{(k+1)x^k}{2^x\ln 2}$}{A1}
+\ml{$\displaystyle = \frac{k+1}{\ln 2}\,\lim_{x\to\infty}\frac{x^k}{2^x}$ \quad (use the assumption)}{M1}
+\ml{$\displaystyle = \frac{k+1}{\ln 2}\cdot 0 = 0$}{A1}
+\ml{The statement is true for $n = 0$, and if it is true for $n = k$ then it is true for $n = k+1$.
+  So by mathematical induction it is true for all $n \in \mathbb{N}$.}{R1}
+\note{Award the final \textbf{R1} only if the candidate has earned at least four of the
+earlier marks.}
+\tot{7}
+
+% ================================================================ Q8
+\qhead{8}{13}{Square-based pyramid with side length $x$, height $h$, and $V = \frac{1}{3}x^2h$.}
+
+\parthead{a}{Find an expression for $h$ in terms of $V$ and $x$.}
+\ml{$\displaystyle h = \frac{3V}{x^2}$}{A1}
+\tot{1}
+
+\parthead{b}{Find an expression for the surface area $A_s$ in terms of $x$ and $h$.}
+\ml{Slant height $\ell$ of a triangular face (from the apex to the midpoint of a base edge):
+  $\ell^2 = h^2 + \left(\dfrac{x}{2}\right)^2$}{M1}
+\ml{$\displaystyle \ell = \sqrt{h^2 + \frac{x^2}{4}}$}{A1}
+\ml{$\displaystyle A_s = x^2 + 4\cdot\frac{1}{2}\,x\sqrt{h^2 + \frac{x^2}{4}} = x^2 + x\sqrt{4h^2 + x^2}$}{A1}
+\note{Accept $x^2 + 2x\sqrt{h^2 + \frac{x^2}{4}}$. If the candidate uses $h$ as the height of
+each triangular face, award \textbf{M0A0}, but award the final \textbf{A1} (\textbf{FT}) for
+correctly adding the base to four triangles.}
+\tot{3}
+
+\parthead{c}{Given $V = 1$, show that $A_s = x^2 + \dfrac{\sqrt{x^6 + 36}}{x}$.}
+\ml{$V = 1 \Rightarrow h = \dfrac{3}{x^2}$; substitute this into the answer to (b)}{M1}
+\ml{$\displaystyle A_s = x^2 + x\sqrt{\frac{36}{x^4} + x^2} = x^2 + x\sqrt{\frac{36 + x^6}{x^4}}
+  = x^2 + x\cdot\frac{\sqrt{x^6+36}}{x^2}$}{A1}
+\ml{$\displaystyle A_s = x^2 + \frac{\sqrt{x^6+36}}{x}$}{\AG}
+\note{The step $\sqrt{x^4} = x^2$ (valid because $x > 0$) must be seen or clearly implied.}
+\tot{2}
+
+\parthead{d}{Find the value of $x$ that minimizes the surface area.}
+\ml{Attempt to differentiate the second term (quotient or product rule)}{M1}
+\ml{Correct chain rule: \ $\displaystyle\frac{\dd}{\dd x}\sqrt{x^6+36} = \frac{3x^5}{\sqrt{x^6+36}}$}{A1}
+\ml{$\displaystyle \frac{\dd A_s}{\dd x} = 2x + \frac{\dfrac{3x^6}{\sqrt{x^6+36}} - \sqrt{x^6+36}}{x^2}
+  \;\left(= 2x + \frac{2x^6 - 36}{x^2\sqrt{x^6+36}}\right)$}{A1}
+\ml{Set $\dfrac{\dd A_s}{\dd x} = 0$}{M1}
+\ml{$x^3\sqrt{x^6+36} = 18 - x^6$ \quad (or an equivalent equation without fractions)}{A1}
+\ml{Square both sides: \ $x^{12} + 36x^6 = 324 - 36x^6 + x^{12} \ \Rightarrow\ 72x^6 = 324
+  \ \Rightarrow\ x^6 = \dfrac{9}{2}$}{A1}
+\ml{$\displaystyle x = \sqrt[6]{\frac{9}{2}} \quad \left(= \left(\tfrac{9}{2}\right)^{1/6} \approx 1.28\right)$}{A1}
+\note{Accept equivalent exact forms, such as $\sqrt[3]{\tfrac{3}{\sqrt{2}}}$ or
+$3^{1/3}\,2^{-1/6}$. The value satisfies the equation before squaring, since
+$18 - x^6 = \frac{27}{2} > 0$. Candidates do not need to show that this gives a minimum.
+For reference, $A_s \to \infty$ as $x \to 0^+$ and as $x \to \infty$, and this is the only
+stationary point.}
+\note{\textbf{Alternative:} write $A_s = x^2 + \sqrt{x^4 + 36x^{-2}}$, so
+$\displaystyle\frac{\dd A_s}{\dd x} = 2x + \frac{2x^3 - 36x^{-3}}{\sqrt{x^4 + 36x^{-2}}}$.
+Award the marks in the same way.}
+\tot{7}
+
+% ================================================================ Q9
+\qhead{9}{23}{$f(x) = x\sin x$, $x \ge 0$. A single line is tangent to $f$ at every point $P_n$, and
+$P_n$ has $x$-coordinate $x_n$.}
+
+\parthead{a}{Using $P_1$ and $P_n$, find the slope of the tangent in terms of $x_1$ and $x_n$.}
+\ml{$P_1 = (x_1,\ x_1\sin x_1)$}{A1}
+\ml{$P_n = (x_n,\ x_n\sin x_n)$}{A1}
+\ml{Use the gradient formula $\dfrac{y_n - y_1}{x_n - x_1}$}{M1}
+\ml{$\displaystyle m = \frac{x_n\sin x_n - x_1\sin x_1}{x_n - x_1}$}{A1}
+\tot{4}
+
+\parthead{b}{Find $f'(x)$.}
+\ml{Attempt at the product rule}{M1}
+\ml{$f'(x) = \sin x + x\cos x$}{A1A1}
+\note{\textbf{A1} for $\sin x$ and \textbf{A1} for $x\cos x$.}
+\tot{3}
+
+\parthead{c}{Write down the slope in terms of only $x_1$, and in terms of only $x_n$.}
+\ml{$m = \sin x_1 + x_1\cos x_1$}{A1}
+\ml{$m = \sin x_n + x_n\cos x_n$}{A1}
+\tot{2}
+
+\parthead{d}{Using (a) and (c), show that $(x_1)^2\cos x_1 = (x_n)^2\cos x_n$.}
+\method{Method 1}
+\ml{From (a): \ $m(x_n - x_1) = x_n\sin x_n - x_1\sin x_1$}{M1}
+\ml{Rearrange: \ $m\,x_n - x_n\sin x_n = m\,x_1 - x_1\sin x_1$}{A1}
+\ml{Substitute $m = \sin x_n + x_n\cos x_n$ on the left-hand side}{M1}
+\ml{LHS $= x_n\sin x_n + x_n^2\cos x_n - x_n\sin x_n = x_n^2\cos x_n$}{A1}
+\ml{Substitute $m = \sin x_1 + x_1\cos x_1$ on the right-hand side}{M1}
+\ml{RHS $= x_1\sin x_1 + x_1^2\cos x_1 - x_1\sin x_1 = x_1^2\cos x_1$}{A1}
+\ml{Therefore $(x_1)^2\cos x_1 = (x_n)^2\cos x_n$}{\AG}
+
+\method{Method 2}
+\ml{Equate (a) with $f'(x_1)$ and cross-multiply:\\[3pt]
+  $x_n\sin x_n - x_1\sin x_1 = (x_n - x_1)(\sin x_1 + x_1\cos x_1)$}{M1}
+\ml{Expand and simplify: \ $x_n\sin x_n - x_n\sin x_1 - x_1x_n\cos x_1 = -x_1^2\cos x_1$}{M1A1}
+\ml{Factorise the left side as $x_n\big(\sin x_n - (\sin x_1 + x_1\cos x_1)\big)$, and use
+  $\sin x_1 + x_1\cos x_1 = \sin x_n + x_n\cos x_n$ from (c)}{M1}
+\ml{LHS $= x_n(\sin x_n - \sin x_n - x_n\cos x_n) = -x_n^2\cos x_n$}{A1}
+\ml{So $-x_n^2\cos x_n = -x_1^2\cos x_1$, that is $(x_1)^2\cos x_1 = (x_n)^2\cos x_n$}{A1\,\AG}
+\tot{6}
+
+\parthead{e}{Hence find $x_1$, and find $x_n$ in terms of $n$.}
+\ml{The equation holds for every $n \in \mathbb{Z}^+$, but $x_n^2$ grows without bound as $n$
+  increases (and $x_n \ne x_1$). So the common value must be $0$, which gives $\cos x_1 = 0$
+  (and $\cos x_n = 0$).}{R1}
+\ml{$0 < x_1 < \pi$ (from the graph) $\Rightarrow\ x_1 = \dfrac{\pi}{2}$}{A1}
+\ml{The slope is the same at every $P_n$:
+  $\sin x_n + x_n\cos x_n = \sin\frac{\pi}{2} + \frac{\pi}{2}\cos\frac{\pi}{2} = 1$, and
+  $\cos x_n = 0$, so $\sin x_n = 1$}{M1}
+\ml{$\displaystyle x_n = \frac{\pi}{2} + 2(n-1)\pi = \frac{(4n-3)\pi}{2}$}{A1}
+\note{Also accept this reasoning for the \textbf{R1}: rearranging the tangent equation shows that
+its $y$-intercept is $-x_n^2\cos x_n$, and the diagram shows the line passing through the origin.
+A fully rigorous argument is not expected. Award \textbf{A0} for $x_n = \frac{\pi}{2} + 2n\pi$,
+because it gives $x_1 = \frac{5\pi}{2}$, which is wrong.}
+\tot{4}
+
+\parthead{f}{Find the equation of the tangent line.}
+\ml{Substitute $x_1 = \frac{\pi}{2}$ into $f'$:
+  $\ m = \sin\frac{\pi}{2} + \frac{\pi}{2}\cos\frac{\pi}{2}$}{M1}
+\ml{$m = 1$}{A1}
+\ml{$P_1 = \left(\dfrac{\pi}{2},\ \dfrac{\pi}{2}\right)$}{A1}
+\ml{$y - \dfrac{\pi}{2} = 1\left(x - \dfrac{\pi}{2}\right) \ \Rightarrow\ y = x$}{A1}
+\note{\textbf{FT} from their values in (e).}
+\tot{4}
+
+\vspace{1em}
+\begin{center}\rule{0.4\linewidth}{0.4pt}\\[4pt]\textbf{Total: 78 marks}\end{center}
+
+\end{document}
