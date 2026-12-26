@@ -1,0 +1,344 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n at the top of a new page
+\newenvironment{question}[1]{\newpage\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{question*}{n}{Section X} : same, with a section heading above the question
+\newenvironment{question*}[2]{\newpage\begin{center}\large\bfseries #2\end{center}\vspace{0.3em}
+  \begin{enumerate}[start=#1]\item}{\end{enumerate}}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\maxmark}[1]{[Maximum mark: #1]\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IB Mathematics: Analysis and Approaches HL\\[2pt]
+Paper 1 --- May 2021 (TZ2)\par}
+\vspace{0.4em}
+{\large 2 hours \quad$\cdot$\quad Calculator not permitted\par}
+\end{center}
+\vspace{1em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\vspace{1em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.15em]
+  \item Do not open this examination paper until instructed to do so.
+  \item You are not permitted access to any calculator for this paper.
+  \item Section A (Questions 1--9): answer all questions.
+  \item Section B (Questions 10--12): answer all questions.
+  \item Unless otherwise stated in the question, all numerical answers should be given exactly
+        or correct to three significant figures.
+  \item A clean copy of the mathematics: analysis and approaches formula booklet is required for this paper.
+  \item Full marks are not necessarily awarded for a correct answer with no working.
+        Answers must be supported by working and/or explanations.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 4 \\ \hline
+2 & & 7 \\ \hline
+3 & & 5 \\ \hline
+4 & & 9 \\ \hline
+5 & & 4 \\ \hline
+6 & & 7 \\ \hline
+7 & & 5 \\ \hline
+8 & & 8 \\ \hline
+9 & & 7 \\ \hline
+10 & & 15 \\ \hline
+11 & & 20 \\ \hline
+12 & & 19 \\ \hline
+Total & & 110 \\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+{\footnotesize Source: IB Mathematics: analysis and approaches HL Paper 1, May 2021, Time Zone 2
+(2221--7111). The French, Spanish and German versions of this session are translations of this paper.
+\copyright\ International Baccalaureate Organization 2021.\par}
+
+% ================================================================ SECTION A
+% ---------------------------------------------------------------- Q1
+\begin{question*}{1}{Section A}
+\maxmark{4}
+Consider two consecutive positive integers, $n$ and $n+1$.
+
+Show that the difference of their squares is equal to the sum of the two integers.
+\end{question*}
+
+% ---------------------------------------------------------------- Q2
+\begin{question}{2}
+\maxmark{7}
+Solve the equation $2\cos^2 x + 5\sin x = 4$, $0 \le x \le 2\pi$.
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+\maxmark{5}
+In the expansion of $(x+k)^7$, where $k \in \mathbb{R}$, the coefficient of the term in $x^5$ is $63$.
+
+Find the possible values of $k$.
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+\maxmark{9}
+Consider the function $f$ defined by $f(x) = \ln(x^2 - 16)$ for $x > 4$.
+
+The following diagram shows part of the graph of $f$ which crosses the $x$-axis at point A, with
+coordinates $(a, 0)$. The line $L$ is the tangent to the graph of $f$ at the point B.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10cm, height=7.5cm,
+  axis lines=middle,
+  xmin=-1, xmax=16, ymin=-2.2, ymax=7,
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={anchor=west}, ylabel style={anchor=south},
+  clip=false]
+  % asymptote x = 4
+  \draw[dashed] (axis cs:4,-2.2) -- (axis cs:4,6.8) node[above] {$x = 4$};
+  % f
+  \addplot[thick, domain=4.0272:15, samples=200] {ln(x^2-16)} node[right] {$f$};
+  % tangent at B = (8, ln 48), gradient 1/3
+  \addplot[thick, domain=-1:14.5] {ln(48) + (x-8)/3} node[right] {$L$};
+  \fill (axis cs:8,{ln(48)}) circle (1.5pt);
+  \node[above left] at (axis cs:8,{ln(48)}) {B};
+  \fill (axis cs:4.1231,0) circle (1.5pt);
+  \node[below right] at (axis cs:4.1231,0) {A$(a, 0)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Find the exact value of $a$. \mk{3}
+  \item Given that the gradient of $L$ is $\dfrac{1}{3}$, find the $x$-coordinate of B. \mk{6}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+\maxmark{4}
+Given any two non-zero vectors, $\boldsymbol{a}$ and $\boldsymbol{b}$, show that
+$|\boldsymbol{a} \times \boldsymbol{b}|^2 = |\boldsymbol{a}|^2|\boldsymbol{b}|^2 - (\boldsymbol{a}\cdot\boldsymbol{b})^2$.
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+\maxmark{7}
+The following diagram shows triangle ABC, with $\mathrm{AB} = 10$, $\mathrm{BC} = x$ and $\mathrm{AC} = 2x$.
+
+\hfill\textbf{diagram not to scale}
+
+\begin{center}
+\begin{tikzpicture}[thick]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.2,0);
+  \coordinate (C) at (5.0,-2.6);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[left] at (A) {A};
+  \node[right] at (B) {B};
+  \node[below right] at (C) {C};
+  \node[above] at ($(A)!0.5!(B)$) {$10$};
+  \node[right] at ($(B)!0.5!(C)$) {$x$};
+  \node[below left] at ($(A)!0.5!(C)$) {$2x$};
+\end{tikzpicture}
+\end{center}
+
+Given that $\cos\hat{\mathrm{C}} = \dfrac{3}{4}$, find the area of the triangle.
+
+Give your answer in the form $\dfrac{p\sqrt{q}}{2}$ where $p, q \in \mathbb{Z}^+$.
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+\maxmark{5}
+The cubic equation $x^3 - kx^2 + 3k = 0$ where $k > 0$ has roots $\alpha$, $\beta$ and $\alpha + \beta$.
+
+Given that $\alpha\beta = -\dfrac{k^2}{4}$, find the value of $k$.
+\end{question}
+
+% ---------------------------------------------------------------- Q8
+\begin{question}{8}
+\maxmark{8}
+The lines $l_1$ and $l_2$ have the following vector equations where $\lambda, \mu \in \mathbb{R}$.
+\[
+  l_1 : \boldsymbol{r}_1 = \begin{pmatrix} 3 \\ 2 \\ -1 \end{pmatrix} + \lambda\begin{pmatrix} 2 \\ -2 \\ 2 \end{pmatrix}
+  \qquad\qquad
+  l_2 : \boldsymbol{r}_2 = \begin{pmatrix} 2 \\ 0 \\ 4 \end{pmatrix} + \mu\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}
+\]
+\begin{enumerate}
+  \item Show that $l_1$ and $l_2$ do not intersect. \mk{3}
+  \item Find the minimum distance between $l_1$ and $l_2$. \mk{5}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q9
+\begin{question}{9}
+\maxmark{7}
+By using the substitution $u = \sin x$, find
+$\displaystyle\int \frac{\sin x\cos x}{\sin^2 x - \sin x - 2}\,\dd x$.
+\end{question}
+
+% ================================================================ SECTION B
+% ---------------------------------------------------------------- Q10
+\begin{question*}{10}{Section B}
+\maxmark{15}
+Consider the function $f$ defined by $f(x) = 6 + 6\cos x$, for $0 \le x \le 4\pi$.
+
+The following diagram shows the graph of $y = f(x)$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=11cm, height=6.5cm,
+  axis lines=middle,
+  xmin=-0.8, xmax=13.6, ymin=-1.5, ymax=13.5,
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={anchor=west}, ylabel style={anchor=south},
+  clip=false]
+  \addplot[fill=gray!55, draw=none, domain=pi:3*pi, samples=150] {6+6*cos(deg(x))} \closedcycle;
+  \addplot[thick, domain=0:4*pi, samples=300] {6+6*cos(deg(x))};
+  \node at (axis cs:1.6,8) {$f$};
+  \fill (axis cs:pi,0) circle (1.5pt) node[below] {A};
+  \fill (axis cs:3*pi,0) circle (1.5pt) node[below] {B};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+The graph of $f$ touches the $x$-axis at points A and B, as shown. The shaded region is enclosed by
+the graph of $y = f(x)$ and the $x$-axis, between the points A and B.
+\begin{enumerate}
+  \item Find the $x$-coordinates of A and B. \mk{3}
+  \item Show that the area of the shaded region is $12\pi$. \mk{5}
+\end{enumerate}
+
+\newpage
+\textbf{(Question 10 continued)}
+\vspace{0.6em}
+
+The right cone in the following diagram has a total surface area of $12\pi$, equal to the shaded
+area in the previous diagram.
+
+The cone has a base radius of $2$, height $h$, and slant height $l$.
+
+\hfill\textbf{diagram not to scale}
+
+\begin{center}
+\begin{tikzpicture}[thick]
+  \draw (-1.6,0) arc[start angle=180, end angle=360, x radius=1.6, y radius=0.45];
+  \draw[dashed] (1.6,0) arc[start angle=0, end angle=180, x radius=1.6, y radius=0.45];
+  \draw (-1.6,0) -- (0,3.2) -- (1.6,0);
+  \draw[dashed] (0,3.2) -- (0,0) -- (1.6,0);
+  \draw[thin] (0,0) rectangle (0.2,0.2);
+  \node[left] at (0,1.6) {$h$};
+  \node[above right] at (0.8,1.6) {$l$};
+  \node[below] at (0.8,0) {$2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[start=3]
+  \item Find the value of $l$. \mk{3}
+  \item Hence, find the volume of the cone. \mk{4}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q11
+\begin{question}{11}
+\maxmark{20}
+The acceleration, $a\ \mathrm{m\,s^{-2}}$, of a particle moving in a horizontal line at time $t$ seconds,
+$t \ge 0$, is given by $a = -(1+v)$ where $v\ \mathrm{m\,s^{-1}}$ is the particle's velocity and $v > -1$.
+
+At $t = 0$, the particle is at a fixed origin O and has initial velocity $v_0\ \mathrm{m\,s^{-1}}$.
+\begin{enumerate}
+  \item By solving an appropriate differential equation, show that the particle's velocity at time $t$
+        is given by $v(t) = (1+v_0)\mathrm{e}^{-t} - 1$. \mk{6}
+  \item Initially at O, the particle moves in the positive direction until it reaches its maximum
+        displacement from O. The particle then returns to O.
+
+        Let $s$ metres represent the particle's displacement from O and $s_{\max}$ its maximum
+        displacement from O.
+  \begin{enumerate}
+    \item Show that the time $T$ taken for the particle to reach $s_{\max}$ satisfies the equation
+          $\mathrm{e}^T = 1 + v_0$.
+    \item By solving an appropriate differential equation and using the result from part (b)(i),
+          find an expression for $s_{\max}$ in terms of $v_0$. \mk{7}
+  \end{enumerate}
+\end{enumerate}
+Let $v(T-k)$ represent the particle's velocity $k$ seconds before it reaches $s_{\max}$, where
+\[ v(T-k) = (1+v_0)\mathrm{e}^{-(T-k)} - 1. \]
+\begin{enumerate}[resume]
+  \item By using the result to part (b)(i), show that $v(T-k) = \mathrm{e}^k - 1$. \mk{2}
+\end{enumerate}
+Similarly, let $v(T+k)$ represent the particle's velocity $k$ seconds after it reaches $s_{\max}$.
+\begin{enumerate}[resume]
+  \item Deduce a similar expression for $v(T+k)$ in terms of $k$. \mk{2}
+  \item Hence, show that $v(T-k) + v(T+k) \ge 0$. \mk{3}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q12
+\begin{question}{12}
+\maxmark{19}
+The following diagram shows the graph of $y = \arctan(2x+1) + \dfrac{\pi}{4}$ for $x \in \mathbb{R}$,
+with asymptotes at $y = -\dfrac{\pi}{4}$ and $y = \dfrac{3\pi}{4}$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+  width=10cm, height=7cm,
+  axis lines=middle,
+  xmin=-6, xmax=6, ymin=-1.4, ymax=2.9,
+  xtick=\empty, ytick=\empty,
+  xlabel={$x$}, ylabel={$y$},
+  xlabel style={anchor=west}, ylabel style={anchor=south},
+  clip=false]
+  \addplot[dashed, domain=-6:6] {3*pi/4} node[right] {$y = \dfrac{3\pi}{4}$};
+  \addplot[dashed, domain=-6:6] {-pi/4} node[right] {$y = -\dfrac{\pi}{4}$};
+  \addplot[very thick, domain=-5.8:5.8, samples=200] {rad(atan(2*x+1)) + pi/4};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Describe a sequence of transformations that transforms the graph of $y = \arctan x$ to the
+        graph of $y = \arctan(2x+1) + \dfrac{\pi}{4}$ for $x \in \mathbb{R}$. \mk{3}
+  \item Show that $\arctan p + \arctan q = \arctan\left(\dfrac{p+q}{1-pq}\right)$ where $p, q > 0$ and $pq < 1$. \mk{4}
+  \item Verify that $\arctan(2x+1) = \arctan\left(\dfrac{x}{x+1}\right) + \dfrac{\pi}{4}$ for $x \in \mathbb{R}$, $x > 0$. \mk{3}
+  \item Using mathematical induction and the result from part (b), prove that
+  \[
+    \sum_{r=1}^{n}\arctan\left(\frac{1}{2r^2}\right) = \arctan\left(\frac{n}{n+1}\right)
+    \quad\text{for } n \in \mathbb{Z}^+.
+  \]
+  \mk{9}
+\end{enumerate}
+\end{question}
+
+\end{document}
