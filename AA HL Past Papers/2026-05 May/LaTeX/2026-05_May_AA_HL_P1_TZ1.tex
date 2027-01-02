@@ -1,0 +1,365 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt} % keep inline fractions off the line above
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n (pages are broken by hand with \newpage)
+\newenvironment{question}[1]{\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{question*}{n}{Section X} : same, with a section heading above the question
+\newenvironment{question*}[2]{\begin{center}\large\bfseries #2\end{center}\vspace{0.3em}
+  \begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \cont{n} : carry on with question n at the top of a new page
+\newcommand{\cont}[1]{\newpage\textbf{(Question #1 continued)}\par\vspace{0.6em}}
+% \wk{w} : blank working space; spaces on a page share the free height in proportion to w
+\newcommand{\wk}[1]{\par\vspace{\stretch{#1}}}
+\newcommand{\nts}{\hfill\textbf{diagram not to scale}\par}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\maxmark}[1]{[Maximum mark: #1]\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IB Mathematics: Analysis and Approaches HL\\[2pt]
+Paper 1 --- May 2026 (TZ1)\par}
+\vspace{0.4em}
+{\large About 95 minutes \quad$\cdot$\quad Calculator not permitted\par}
+\end{center}
+\vspace{1em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\vspace{1em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.15em]
+  \item Do not open this examination paper until instructed to do so.
+  \item You are not permitted access to any calculator for this paper.
+  \item Section A (Questions 1, 3, 4, 5, 6, 7, 8 and 9): answer all questions.
+  \item Section B (Questions 10 and 11): answer all questions.
+  \item Unless otherwise stated in the question, all numerical answers should be given exactly
+        or correct to three significant figures.
+  \item A clean copy of the mathematics: analysis and approaches HL formula booklet is required for this paper.
+  \item Full marks are not necessarily awarded for a correct answer with no working.
+        Answers must be supported by working and/or explanations.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 5 \\ \hline
+3 & & 6 \\ \hline
+4 & & 7 \\ \hline
+5 & & 9 \\ \hline
+6 & & 4 \\ \hline
+7 & & 6 \\ \hline
+8 & & 8 \\ \hline
+9 & & 8 \\ \hline
+10 & & 15 \\ \hline
+11 & & 19 \\ \hline
+Total & & 87 \\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+{\footnotesize Adapted from the full 2-hour, 110-mark paper. Omitted (integration and later topics):
+Questions 2 and 12. Original question numbers and part letters are kept so that they match the markscheme.\par
+\vspace{0.4em}
+Source: IB Mathematics: analysis and approaches HL Paper 1, May 2026, Time Zone 1
+(2226--5015). \copyright\ International Baccalaureate Organization 2026.\par}
+
+% ================================================================ SECTION A
+% ---------------------------------------------------------------- Q1
+\newpage
+\begin{question*}{1}{Section A}
+\maxmark{5}
+Consider the function $f(x) = 3(x-2)(x-q)$, where $x \in \mathbb{R}$ and $q$ is a real constant.
+
+The axis of symmetry of the graph of $f$ has equation $x = 4$.
+\begin{enumerate}
+  \item Show that $q = 6$. \mk{2}
+  \wk{2}
+  \item Find the coordinates of the vertex of the graph of $f$. \mk{2}
+  \wk{2}
+  \item Hence, write down the range of $f$. \mk{1}
+  \wk{1}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q3
+\begin{question}{3}
+\maxmark{6}
+Consider a geometric sequence, $u_n$, with common ratio $r$, where each term in the sequence is positive.
+
+It is given that $u_6 = 1.6 \times 10^5$ and $u_8 = 6.4 \times 10^5$.
+\begin{enumerate}
+  \item Find the value of $r$. \mk{3}
+  \wk{2.5}
+  \item Find the value of $u_1$, giving your answer in the form $a \times 10^k$, where $1 \le a < 10$
+        and $k \in \mathbb{Z}$. \mk{3}
+  \wk{3}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\newpage
+\begin{question}{4}
+\maxmark{7}
+\begin{enumerate}
+  \item Show that $\log_{25}(81x^2) = \log_5 9 + \log_5 x$ for $x > 0$. \mk{4}
+  \wk{3.5}
+  \item Hence, solve the equation $\log_5 \sqrt[3]{x} = \log_{25}(81x^2) - \log_5 4$, where $x > 0$. \mk{3}
+  \wk{4}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\begin{question}{5}
+\maxmark{9}
+Consider two events, $A$ and $B$.
+
+It is given that $\mathrm{P}(A \cap B') = \dfrac{5+x}{24}$, $\mathrm{P}(A \cap B) = \dfrac{7-x}{12}$ and
+$\mathrm{P}(A' \cap B) = \dfrac{1}{6}$, where $0 \le x \le 7$.
+\begin{enumerate}
+  \item Show that $\mathrm{P}(A) = \dfrac{19-x}{24}$. \mk{3}
+  \wk{2.5}
+\end{enumerate}
+It is given that $A$ and $B$ are independent.
+\begin{enumerate}[resume]
+  \item Find the possible values of $x$. \mk{6}
+  \wk{7}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\newpage
+\begin{question}{6}
+\maxmark{4}
+Consider a piece of paper in the shape of a circle with centre O and radius $r$\,cm, where $r > 6$.
+A second circle with centre O and radius $6$\,cm is drawn inside the first and shaded, as shown in
+the following diagram.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,0) circle (2.2);
+  \draw[fill=gray!60] (0,0) circle (1.65);
+  \draw (0,0) -- (70:1.65) node[midway, right] {$6$};
+  \draw (0,0) -- (2.2,0);
+  \node[below] at (1.2,0) {$r$};
+  \node[below left] at (0.05,0.05) {O};
+\end{tikzpicture}
+\end{center}
+
+The points A and B are on the circumference of the larger circle such that the acute angle
+$\mathrm{A\hat{O}B} = \dfrac{\pi}{3}$. The paper is cut along the lines AO and BO and the sector AOB with
+a central angle of $\dfrac{\pi}{3}$ is removed as shown on the following diagram.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Latex]
+  \fill[gray!60] (0,0) -- (60:1.65) arc[start angle=60, end angle=360, radius=1.65] -- cycle;
+  \draw (60:1.65) arc[start angle=60, end angle=360, radius=1.65];
+  \draw (60:2.2) arc[start angle=60, end angle=360, radius=2.2];
+  \draw (60:2.2) -- (0,0) -- (2.2,0);
+  \draw (0.55,0) arc[start angle=0, end angle=60, radius=0.55];
+  \node at (30:0.95) {$\dfrac{\pi}{3}$};
+  \draw[<->] ($(0,0)+(150:0.14)$) -- ($(60:1.65)+(150:0.14)$) node[midway, left] {$6$};
+  \draw[<->] (0,-0.16) -- (2.2,-0.16) node[midway, below] {$r$};
+  \fill (0,0) circle (1.5pt) (60:2.2) circle (1.5pt) (2.2,0) circle (1.5pt);
+  \node[below left] at (0,0) {O};
+  \node[right] at (60:2.25) {A};
+  \node[right] at (2.25,0.1) {B};
+\end{tikzpicture}
+\end{center}
+
+After removing the sector, it is now given that
+\[
+  \frac{\text{the area of the unshaded region}}{\text{the area of the shaded region}} = \frac{2}{3}.
+\]
+Find the value of $r$, giving your answer in the form $\sqrt{k}$, where $k \in \mathbb{Z}$.
+\wk{1}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\newpage
+\begin{question}{7}
+\maxmark{6}
+Reyn is investigating the fertility of a group of adult female foxes.
+
+He has developed a clinical test that aims to identify whether or not a given fox is pregnant, and he
+wants to evaluate the reliability of this test.
+
+Reyn knows that
+\begin{itemize}[nosep]
+  \item $40\%$ of the foxes in the group are pregnant
+  \item if a fox is pregnant, the probability that it will test positive is $90\%$
+  \item if a fox is not pregnant, the probability it will test positive is $20\%$.
+\end{itemize}
+\begin{enumerate}
+  \item Find the probability that a randomly selected fox from the group will test positive. \mk{3}
+  \wk{1}
+  \item Find the probability that a randomly selected fox from the group is pregnant, given that it
+        tested positive. \mk{3}
+  \wk{1}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q8
+\newpage
+\begin{question}{8}
+\maxmark{8}
+Consider the polynomial $p(z) = 3z^5 - 7z^4 + cz^3 + dz^2 + ez - 26$, where $z \in \mathbb{C}$ and
+$c, d, e \in \mathbb{R}$.
+
+Three of the roots of $p(z)$ are $\dfrac{1}{3}$, $a - \mathrm{i}$, $2 + b\mathrm{i}$, where
+$a, b \in \mathbb{R}$, $b > 1$.
+\begin{enumerate}
+  \item By considering the sum and the product of the roots of $p(z)$,
+  \begin{enumerate}
+    \item show that $a = -1$;
+    \wk{2}
+    \item find the value of $b$. \mk{5}
+    \wk{3}
+  \end{enumerate}
+  \item Show that $p(z) = (Az+B)(z^2+Cz+D)(z^2+Ez+F)$, where $A, B, C, D, E, F$ are integers to be
+        determined. \mk{3}
+  \wk{3}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q9
+\newpage
+\begin{question}{9}
+\maxmark{8}
+Consider non-zero vectors $\boldsymbol{a}$, $\boldsymbol{b}$ and $\boldsymbol{c}$ in three-dimensional space.
+
+The non-zero vector $\boldsymbol{v}$ is defined as
+$\boldsymbol{v} = (\boldsymbol{a}\cdot\boldsymbol{c})\boldsymbol{b} - (\boldsymbol{a}\cdot\boldsymbol{b})\boldsymbol{c}$.
+\begin{enumerate}
+  \item Show that $\boldsymbol{v}\cdot\boldsymbol{a} = 0$. \mk{2}
+  \wk{2}
+\end{enumerate}
+It is given that $\boldsymbol{b}\times\boldsymbol{c}$ and
+$\boldsymbol{a}\times(\boldsymbol{b}\times\boldsymbol{c})$ are non-zero vectors.
+\begin{enumerate}[resume]
+  \item
+  \begin{enumerate}
+    \item Justify why $\boldsymbol{b}\cdot(\boldsymbol{b}\times\boldsymbol{c}) = 0$.
+    \wk{1.2}
+    \item Show that $\boldsymbol{v}\cdot(\boldsymbol{b}\times\boldsymbol{c}) = 0$. \mk{4}
+    \wk{2.5}
+  \end{enumerate}
+  \item Hence, state the geometrical relationship between $\boldsymbol{v}$ and
+        $\boldsymbol{a}\times(\boldsymbol{b}\times\boldsymbol{c})$, briefly justifying your answer. \mk{2}
+  \wk{2}
+\end{enumerate}
+\end{question}
+
+% ================================================================ SECTION B
+% ---------------------------------------------------------------- Q10
+\newpage
+\begin{question*}{10}{Section B}
+\maxmark{15}
+Consider the function $f(x) = ax^3 + bx^2 + cx + d$, where $x \in \mathbb{R}$ and where $a$, $b$, $c$
+and $d$ are real constants.
+
+The graph of $f$ has a point of inflexion at $(-2, -2c + d + 24)$.
+\begin{enumerate}
+  \item Show that $a = \dfrac{3}{2}$ and $b = 9$. \mk{6}
+  \wk{1}
+\end{enumerate}
+
+\cont{10}
+It is given that the tangents to the graph of $f$ at $x = -3$ and $x = k$ are horizontal.
+\begin{enumerate}[start=2]
+  \item
+  \begin{enumerate}
+    \item Show that $c = \dfrac{27}{2}$.
+    \wk{2}
+    \item Find the value of $k$.
+    \wk{2}
+    \item State whether $f$ has a local maximum or a local minimum at $x = k$, justifying your answer. \mk{7}
+    \wk{2}
+  \end{enumerate}
+\end{enumerate}
+The graph of $f$ intersects the $y$-axis at the point P.
+\begin{enumerate}[start=3]
+  \item Show that the tangent to the graph of $f$ at $x = -3$ passes through P. \mk{2}
+  \wk{2}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q11
+\newpage
+\begin{question}{11}
+\maxmark{19}
+\begin{enumerate}
+  \item Prove the identity $\cot 2\theta \equiv \dfrac{1}{2}\left(\cot\theta - \dfrac{1}{\cot\theta}\right)$. \mk{3}
+  \wk{3}
+  \item Hence, solve the equation
+  \[
+    \cot 2\theta = \frac{3}{2}\cot\theta\left(\cot^2\theta - 1\right)
+    \quad\text{for } 0 < \theta < \pi \text{ where } \theta \ne \frac{\pi}{2}.
+  \]
+  \mk{6}
+  \wk{6}
+\end{enumerate}
+
+\cont{11}
+\begin{enumerate}[start=3]
+  \item By differentiating both sides of the identity in part (a), show that
+  \[ 4\operatorname{cosec}^2 2\theta \equiv \operatorname{cosec}^2\theta + \sec^2\theta. \]
+  \mk{5}
+  \wk{1}
+\end{enumerate}
+Consider the right-angled triangle $\triangle$PQR, where $\mathrm{R\hat{P}Q} = \dfrac{\pi}{2}$.
+
+$\mathrm{PR} = \operatorname{cosec}\theta$, $\mathrm{QR} = 2\operatorname{cosec} 2\theta$, where
+$0 < \theta < \dfrac{\pi}{2}$ and all lengths are given in metres.
+
+This is shown in the following diagram.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (P) at (0,0); \coordinate (Q) at (0,3.9); \coordinate (R) at (2.25,0);
+  \draw (P) -- (Q) -- (R) -- cycle;
+  \draw (0,0) rectangle (0.3,0.3);
+  \fill (P) circle (1.5pt) (Q) circle (1.5pt) (R) circle (1.5pt);
+  \node[left] at (P) {P}; \node[left] at (Q) {Q}; \node[right] at (R) {R};
+  \node[right] at ($(Q)!0.5!(R)$) {$2\operatorname{cosec} 2\theta$};
+  \node[below] at ($(P)!0.5!(R)$) {$\operatorname{cosec}\theta$};
+\end{tikzpicture}
+\end{center}
+
+QR has length $L$ metres and $\triangle$PQR has area $A$ square metres.
+\begin{enumerate}[start=4]
+  \item Calculate the ratio $L : A$ in the form $n : 1$, where $n \in \mathbb{Z}^+$. \mk{5}
+  \wk{1}
+\end{enumerate}
+\end{question}
+
+\end{document}

@@ -1,0 +1,566 @@
+\documentclass[11pt,a4paper]{article}
+% Worked solutions for "Chap 3 and 4 Combined - Past Paper Question Bank (2025-2026).pdf".
+% Each solution starts on a new page with a bookmark "Q<n>"; the build script inserts
+% these pages after the matching question and draws the header strip in the top 46pt.
+\usepackage[top=70pt,bottom=60pt,left=62pt,right=62pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[hidelinks,bookmarksnumbered=false]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sol}[2]{\clearpage\pdfbookmark[0]{Q#1}{q#1}%
+  {\large\bfseries Worked solution\par}\vspace{1pt}{\small\color{black!60}#2\par}\vspace{6pt}}
+\newcommand{\prt}[1]{\par\vspace{8pt}{\bfseries #1}\par\vspace{2pt}}
+\newcommand{\opt}{\enspace{\small\color{black!55}\textit{(optional)}}}
+\newcommand{\ans}[1]{\par\vspace{3pt}\noindent\fcolorbox{black!35}{black!4}{\strut\ \textbf{Answer:}\ #1\ }\par}
+\newcommand{\why}[1]{{\small\color{black!65}\textit{#1}}}
+
+\begin{document}
+
+% =========================================================== Q1
+\sol{1}{Let $y = x^4 - \sin 4x$. (a) Find $\frac{\dd y}{\dd x}$. (b) Hence, or otherwise, find
+$\int (x^4 - \sin 4x)^7 (x^3 - \cos 4x)\,\dd x$.}
+
+\prt{(a)}
+Differentiate term by term. For $\sin 4x$ use the chain rule: the inside is $4x$, whose derivative is $4$.
+\[
+  \frac{\dd}{\dd x}\big(x^4\big) = 4x^3, \qquad
+  \frac{\dd}{\dd x}\big(\sin 4x\big) = \cos 4x \cdot 4 = 4\cos 4x
+\]
+\[
+  \frac{\dd y}{\dd x} = 4x^3 - 4\cos 4x
+\]
+\ans{$\dfrac{\dd y}{\dd x} = 4x^3 - 4\cos 4x$}
+
+\prt{(b)\opt}
+\why{$\int \dots\,\dd x$ just asks for an antiderivative. The word ``hence'' says to use part (a).}
+
+Notice that the second bracket is a quarter of the derivative from (a):
+\[
+  x^3 - \cos 4x = \tfrac{1}{4}\big(4x^3 - 4\cos 4x\big) = \tfrac{1}{4}\,\frac{\dd y}{\dd x}
+\]
+So the expression we need an antiderivative of is $\;y^7 \cdot \tfrac{1}{4}\dfrac{\dd y}{\dd x}$.
+
+Run the chain rule backwards. Since $\dfrac{\dd}{\dd x}\big(y^8\big) = 8y^7\dfrac{\dd y}{\dd x}$, we get
+\[
+  \frac{\dd}{\dd x}\left(\frac{y^8}{32}\right) = \frac{8}{32}\,y^7\frac{\dd y}{\dd x} = y^7\cdot\frac14\frac{\dd y}{\dd x}
+\]
+\[
+  \int (x^4 - \sin 4x)^7 (x^3 - \cos 4x)\,\dd x = \frac{(x^4 - \sin 4x)^8}{32} + C
+\]
+\why{Check: differentiating gives $\frac{8}{32}(x^4-\sin 4x)^7(4x^3 - 4\cos 4x) = (x^4-\sin 4x)^7(x^3-\cos 4x)$.}
+\ans{$\dfrac{(x^4 - \sin 4x)^8}{32} + C$}
+
+% =========================================================== Q2
+\sol{2}{$f(x) = \dfrac{4x^3}{3} - 16x$. The graph of $y = f(x)$ has a local minimum at $(p, q)$ where $p > 0$.
+Find $p$ and $q$.}
+
+\prt{Step 1: find the stationary points}
+\[
+  f'(x) = 4x^2 - 16
+\]
+\[
+  4x^2 - 16 = 0 \;\Rightarrow\; x^2 = 4 \;\Rightarrow\; x = 2 \ \text{ or } \ x = -2
+\]
+
+\prt{Step 2: pick the minimum}
+We are told $p > 0$, so $p = 2$. Check that it is a minimum with the second derivative:
+\[
+  f''(x) = 8x, \qquad f''(2) = 16 > 0 \;\Rightarrow\; \text{local minimum at } x = 2
+\]
+
+\prt{Step 3: find $q$}
+\[
+  q = f(2) = \frac{4(2)^3}{3} - 16(2) = \frac{32}{3} - 32 = \frac{32 - 96}{3} = -\frac{64}{3}
+\]
+\ans{$p = 2$, \ $q = -\dfrac{64}{3}$}
+
+% =========================================================== Q3
+\sol{3}{$v = \dfrac{1}{t+1} + \mathrm{e}^{-t}$, $t \ge 0$. (a) Find $\int\left(\frac{1}{t+1} + \mathrm{e}^{-t}\right)\dd t$.
+(b) Initially the particle is at O. Find the displacement $s$ in terms of $t$.}
+
+\prt{(a)}
+\why{$\int\dots\,\dd t$ means ``find the antiderivative''. Do each term separately.}
+\begin{itemize}\itemsep2pt
+  \item An antiderivative of $\dfrac{1}{t+1}$ is $\ln(t+1)$. This works because $\dfrac{\dd}{\dd t}\ln(t+1) = \dfrac{1}{t+1}$,
+        and $t + 1 > 0$, so no absolute value is needed.
+  \item An antiderivative of $\mathrm{e}^{-t}$ is $-\mathrm{e}^{-t}$. This works because
+        $\dfrac{\dd}{\dd t}\big(-\mathrm{e}^{-t}\big) = -\mathrm{e}^{-t}\cdot(-1) = \mathrm{e}^{-t}$.
+\end{itemize}
+\[
+  \int\left(\frac{1}{t+1} + \mathrm{e}^{-t}\right)\dd t = \ln(t+1) - \mathrm{e}^{-t} + C
+\]
+\ans{$\ln(t+1) - \mathrm{e}^{-t} + C$}
+
+\prt{(b)}
+Displacement is an antiderivative of velocity, so by (a)
+\[
+  s = \ln(t+1) - \mathrm{e}^{-t} + C
+\]
+``Initially at O'' means $s = 0$ when $t = 0$:
+\[
+  0 = \ln 1 - \mathrm{e}^{0} + C = 0 - 1 + C \;\Rightarrow\; C = 1
+\]
+\ans{$s = \ln(t+1) - \mathrm{e}^{-t} + 1$}
+
+% =========================================================== Q4
+\sol{4}{$f(x) = \frac12 x^2 + kx + 13$, $k \in \mathbb{Z}^+$. (a) If $f(x) = 0$ has no real roots, show the greatest
+possible $k$ is $5$. Then take $k = 5$. (b) Axis of symmetry and minimum point. (c) Show that the normal $L$ at
+$x = -3$ is $y = -\frac12 x + 1$.}
+
+\prt{(a)\opt}
+No real roots means the discriminant is negative. Here $a = \tfrac12$, $b = k$, $c = 13$:
+\[
+  b^2 - 4ac < 0 \;\Rightarrow\; k^2 - 4\left(\tfrac12\right)(13) < 0 \;\Rightarrow\; k^2 < 26 \;\Rightarrow\; -\sqrt{26} < k < \sqrt{26}
+\]
+$\sqrt{26}$ is a little more than $5$ (since $5^2 = 25$), and $k$ is a positive integer, so the greatest value is
+$k = 5$. \why{(This was a ``show that''.)}
+
+\prt{(b)\opt}
+With $k = 5$: \ $f(x) = \frac12 x^2 + 5x + 13$.
+
+(i) The axis of symmetry is $x = -\dfrac{b}{2a} = -\dfrac{5}{2\cdot\frac12} = -5$. \ \textbf{Answer:} $x = -5$
+
+(ii) The minimum lies on the axis: $f(-5) = \frac12(25) - 25 + 13 = \frac12$. \ \textbf{Answer:} $\left(-5, \tfrac12\right)$
+
+\prt{(c)}
+\textbf{Gradient of the tangent at $x = -3$:}
+\[
+  f'(x) = x + 5 \;\Rightarrow\; f'(-3) = 2
+\]
+\textbf{Gradient of the normal:} it is perpendicular to the tangent, so $m_{\text{normal}} = -\dfrac{1}{2}$.
+
+\textbf{Point on the curve:}
+\[
+  f(-3) = \tfrac12(9) + 5(-3) + 13 = 4.5 - 15 + 13 = \tfrac52, \qquad \text{point } \left(-3, \tfrac52\right)
+\]
+\textbf{Equation of the normal:}
+\[
+  y - \tfrac52 = -\tfrac12(x + 3) \;\Rightarrow\; y = -\tfrac12 x - \tfrac32 + \tfrac52 \;\Rightarrow\; y = -\tfrac12 x + 1
+\]
+\ans{$y = -\frac12 x + 1$, as required}
+
+% =========================================================== Q5
+\sol{5}{Determine the value of $\displaystyle\lim_{x\to 0}\frac{x\sin x}{1 - \cos x}$.}
+
+\prt{Step 1: check the form}
+At $x = 0$ the numerator is $0\cdot\sin 0 = 0$ and the denominator is $1 - \cos 0 = 0$.
+This is the indeterminate form $\frac00$, so L'H\^{o}pital's rule applies.
+
+\prt{Step 2: first use of L'H\^{o}pital's rule}
+Differentiate the top (product rule) and the bottom separately:
+\[
+  \lim_{x\to0}\frac{x\sin x}{1-\cos x} = \lim_{x\to0}\frac{\sin x + x\cos x}{\sin x}
+\]
+At $x = 0$ this is still $\frac{0 + 0}{0} = \frac00$, so apply the rule again.
+
+\prt{Step 3: second use of L'H\^{o}pital's rule}
+\[
+  \frac{\dd}{\dd x}(\sin x + x\cos x) = \cos x + \cos x - x\sin x = 2\cos x - x\sin x, \qquad
+  \frac{\dd}{\dd x}(\sin x) = \cos x
+\]
+\[
+  \lim_{x\to0}\frac{2\cos x - x\sin x}{\cos x} = \frac{2(1) - 0}{1} = 2
+\]
+\why{Alternative for step 3: write $\dfrac{\sin x + x\cos x}{\sin x} = 1 + \dfrac{\cos x}{\left(\frac{\sin x}{x}\right)}
+\to 1 + \dfrac{1}{1} = 2$, using $\dfrac{\sin x}{x} \to 1$.}
+\ans{$2$}
+
+% =========================================================== Q6
+\sol{6}{$x^4 + px^3 - 2x^2 + qx - 3$ is exactly divisible by $(x+1)^2$. Find $p$ and $q$.}
+
+\prt{Key idea: a repeated factor means a double root}
+Let $P(x) = x^4 + px^3 - 2x^2 + qx - 3$. If $(x+1)^2$ divides $P$, then $P(x) = (x+1)^2 Q(x)$, and
+\[
+  P'(x) = 2(x+1)Q(x) + (x+1)^2 Q'(x)
+\]
+Both terms contain $(x+1)$, so at $x = -1$:
+\[
+  P(-1) = 0 \qquad\text{and}\qquad P'(-1) = 0
+\]
+
+\prt{Step 1: $P(-1) = 0$}
+\[
+  (-1)^4 + p(-1)^3 - 2(-1)^2 + q(-1) - 3 = 1 - p - 2 - q - 3 = -4 - p - q = 0
+\]
+\[
+  p + q = -4 \qquad (1)
+\]
+
+\prt{Step 2: $P'(-1) = 0$}
+\[
+  P'(x) = 4x^3 + 3px^2 - 4x + q
+\]
+\[
+  P'(-1) = -4 + 3p + 4 + q = 3p + q = 0 \qquad (2)
+\]
+
+\prt{Step 3: solve}
+Subtract (1) from (2): \ $2p = 4 \Rightarrow p = 2$. Then from (1): \ $q = -4 - 2 = -6$.
+
+\why{Check: $P(x) = x^4 + 2x^3 - 2x^2 - 6x - 3 = (x^2 + 2x + 1)(x^2 - 3)$.}
+\ans{$p = 2$, \ $q = -6$}
+
+% =========================================================== Q7
+\sol{7}{Curve $C$: $2y + 3xy^2 - 2x^2 + 4 = 0$, $x \ge \sqrt2$. (a) Find $\frac{\dd y}{\dd x}$ in terms of $x$ and $y$.
+(b) At $P(2,-1)$, $\frac{\dd y}{\dd t} = -6$. Find $\frac{\dd x}{\dd t}$ at $P$.}
+
+\prt{(a)}
+Differentiate every term with respect to $x$, treating $y$ as a function of $x$.
+For $3xy^2$ use the product rule:
+\[
+  \frac{\dd}{\dd x}\big(3xy^2\big) = 3y^2 + 3x\cdot 2y\frac{\dd y}{\dd x} = 3y^2 + 6xy\frac{\dd y}{\dd x}
+\]
+So
+\[
+  2\frac{\dd y}{\dd x} + 3y^2 + 6xy\frac{\dd y}{\dd x} - 4x = 0
+\]
+Collect the $\frac{\dd y}{\dd x}$ terms:
+\[
+  \frac{\dd y}{\dd x}\,(2 + 6xy) = 4x - 3y^2
+  \;\Rightarrow\;
+  \frac{\dd y}{\dd x} = \frac{4x - 3y^2}{2 + 6xy}
+\]
+\ans{$\dfrac{\dd y}{\dd x} = \dfrac{4x - 3y^2}{2 + 6xy}$}
+
+\prt{(b)}
+\textbf{Gradient at $P(2,-1)$:}
+\[
+  \frac{\dd y}{\dd x} = \frac{4(2) - 3(-1)^2}{2 + 6(2)(-1)} = \frac{8 - 3}{2 - 12} = \frac{5}{-10} = -\frac12
+\]
+\textbf{Chain rule:} \ $\dfrac{\dd y}{\dd t} = \dfrac{\dd y}{\dd x}\cdot\dfrac{\dd x}{\dd t}$
+\[
+  -6 = -\frac12\cdot\frac{\dd x}{\dd t} \;\Rightarrow\; \frac{\dd x}{\dd t} = 12
+\]
+\ans{$\dfrac{\dd x}{\dd t} = 12$ units per second}
+
+% =========================================================== Q8
+\sol{8}{$f(x) = \sqrt{x^2\ln x + 4 - x^2}$, $x > 0$. (a) Show that the distance $l$ from the origin to a point on the graph is
+$l = \sqrt{x^2\ln x + 4}$. (b) Hence find the $x$-coordinate of the point closest to the origin.}
+
+\prt{(a)}
+A point on the graph is $\big(x, f(x)\big)$. By the distance formula from $(0,0)$:
+\[
+  l = \sqrt{x^2 + \big(f(x)\big)^2} = \sqrt{x^2 + x^2\ln x + 4 - x^2} = \sqrt{x^2\ln x + 4}
+\]
+\why{(This was a ``show that''.)}
+
+\prt{(b)}
+\textbf{Simplify the problem:} $l \ge 0$, so $l$ is smallest exactly when $l^2$ is smallest.
+Minimise $D(x) = l^2 = x^2\ln x + 4$ instead, to avoid the square root.
+
+\textbf{Differentiate} (product rule on $x^2\ln x$):
+\[
+  D'(x) = 2x\ln x + x^2\cdot\frac{1}{x} = 2x\ln x + x = x(2\ln x + 1)
+\]
+\textbf{Set it equal to zero:} $x > 0$, so
+\[
+  2\ln x + 1 = 0 \;\Rightarrow\; \ln x = -\frac12 \;\Rightarrow\; x = \mathrm{e}^{-1/2} = \frac{1}{\sqrt{\mathrm{e}}}
+\]
+\textbf{Check that it is a minimum:} for $0 < x < \mathrm{e}^{-1/2}$, $\ln x < -\frac12$, so $D'(x) < 0$.
+For $x > \mathrm{e}^{-1/2}$, $D'(x) > 0$. So $D$ goes from decreasing to increasing, which is a minimum.
+
+\why{If you differentiate $l$ directly you get $\dfrac{\dd l}{\dd x} = \dfrac{2x\ln x + x}{2\sqrt{x^2\ln x + 4}}$.
+Setting it to zero gives the same equation.}
+\ans{$x = \mathrm{e}^{-1/2}$ \ $\left(= \dfrac{1}{\sqrt{\mathrm{e}}}\right)$}
+
+% =========================================================== Q9
+\sol{9}{$f_n(x) = \cos^n x$. (e)(ii) Hence or otherwise, find $\displaystyle\lim_{x\to0}\frac{f_n(x) - 1}{x^2}$ in terms of $n$.}
+
+\why{``Or otherwise'' means you can skip the Maclaurin series from (e)(i) and use L'H\^{o}pital's rule.}
+
+\prt{Step 1: check the form}
+At $x = 0$: $\cos^n 0 - 1 = 1 - 1 = 0$ and $0^2 = 0$. This is $\frac00$, so L'H\^{o}pital's rule applies.
+
+\prt{Step 2: differentiate top and bottom}
+Use the chain rule on $\cos^n x = (\cos x)^n$:
+\[
+  \frac{\dd}{\dd x}(\cos x)^n = n(\cos x)^{n-1}\cdot(-\sin x) = -n\cos^{n-1}x\,\sin x
+\]
+\[
+  \lim_{x\to0}\frac{\cos^n x - 1}{x^2} = \lim_{x\to0}\frac{-n\cos^{n-1}x\,\sin x}{2x}
+\]
+This is still $\frac00$ at $x = 0$.
+
+\prt{Step 3: finish}
+Split off the standard limit $\dfrac{\sin x}{x} \to 1$:
+\[
+  \lim_{x\to0}\frac{-n\cos^{n-1}x\,\sin x}{2x} = -\frac{n}{2}\,\lim_{x\to0}\cos^{n-1}x\cdot\lim_{x\to0}\frac{\sin x}{x}
+  = -\frac{n}{2}\cdot 1\cdot 1 = -\frac{n}{2}
+\]
+\why{Or apply L'H\^{o}pital's rule a second time. The top becomes
+$n(n-1)\cos^{n-2}x\sin^2x - n\cos^n x$ and the bottom becomes $2$. At $x = 0$ that gives $\dfrac{0 - n}{2} = -\dfrac n2$.}
+\ans{$-\dfrac{n}{2}$}
+
+% =========================================================== Q10
+\sol{10}{(a) Prove $\cot 2\theta \equiv \frac12\left(\cot\theta - \frac{1}{\cot\theta}\right)$. (b) Solve
+$\cot 2\theta = \frac32\cot\theta(\cot^2\theta - 1)$, $0<\theta<\pi$, $\theta\ne\frac\pi2$.
+(c) By differentiating (a), show $4\,\mathrm{cosec}^2 2\theta \equiv \mathrm{cosec}^2\theta + \sec^2\theta$.
+(d) Find $L : A$ for triangle PQR.}
+
+\prt{(c): the part to do}
+Use the identity from (a). Note that $\dfrac{1}{\cot\theta} = \tan\theta$:
+\[
+  \cot 2\theta \equiv \tfrac12\big(\cot\theta - \tan\theta\big)
+\]
+Differentiate both sides with respect to $\theta$. Use $\dfrac{\dd}{\dd\theta}\cot\theta = -\mathrm{cosec}^2\theta$,
+$\dfrac{\dd}{\dd\theta}\tan\theta = \sec^2\theta$, and the chain rule on $\cot 2\theta$.
+\[
+  \text{LHS:}\quad \frac{\dd}{\dd\theta}\cot 2\theta = -\mathrm{cosec}^2 2\theta\cdot 2 = -2\,\mathrm{cosec}^2 2\theta
+\]
+\[
+  \text{RHS:}\quad \frac{\dd}{\dd\theta}\,\tfrac12\big(\cot\theta - \tan\theta\big) = \tfrac12\big(-\mathrm{cosec}^2\theta - \sec^2\theta\big)
+\]
+Set them equal and multiply both sides by $-2$:
+\[
+  -2\,\mathrm{cosec}^2 2\theta = -\tfrac12\big(\mathrm{cosec}^2\theta + \sec^2\theta\big)
+  \;\Rightarrow\; 4\,\mathrm{cosec}^2 2\theta \equiv \mathrm{cosec}^2\theta + \sec^2\theta
+\]
+\ans{shown, as required}
+
+\prt{(a)\opt}
+Use $\tan 2\theta = \dfrac{2\tan\theta}{1 - \tan^2\theta}$:
+\[
+  \cot 2\theta = \frac{1 - \tan^2\theta}{2\tan\theta} = \frac12\left(\frac{1}{\tan\theta} - \tan\theta\right)
+  = \frac12\left(\cot\theta - \frac{1}{\cot\theta}\right)
+\]
+
+\prt{(b)\opt}
+By (a), $\cot 2\theta = \dfrac{\cot^2\theta - 1}{2\cot\theta}$. Write $c = \cot\theta$. Then $c \neq 0$, because $\theta \neq \frac\pi2$:
+\[
+  \frac{c^2 - 1}{2c} = \frac32 c(c^2 - 1)
+  \;\Rightarrow\; c^2 - 1 = 3c^2(c^2 - 1)
+  \;\Rightarrow\; (c^2 - 1)(1 - 3c^2) = 0
+\]
+So $\cot\theta = \pm1$ or $\cot\theta = \pm\dfrac{1}{\sqrt3}$ (that is, $\tan\theta = \pm\sqrt3$).
+\ans{$\theta = \dfrac\pi4,\ \dfrac\pi3,\ \dfrac{2\pi}3,\ \dfrac{3\pi}4$}
+
+\prt{(d)\opt}
+The right angle is at P, so QR is the hypotenuse. By Pythagoras and then part (c):
+\[
+  \mathrm{PQ}^2 = \mathrm{QR}^2 - \mathrm{PR}^2 = 4\,\mathrm{cosec}^2 2\theta - \mathrm{cosec}^2\theta = \sec^2\theta
+  \;\Rightarrow\; \mathrm{PQ} = \sec\theta
+\]
+\[
+  A = \tfrac12\,\mathrm{PR}\cdot\mathrm{PQ} = \frac{1}{2\sin\theta\cos\theta} = \frac{1}{\sin 2\theta} = \mathrm{cosec}\,2\theta,
+  \qquad L = 2\,\mathrm{cosec}\,2\theta
+\]
+\ans{$L : A = 2 : 1$, so $n = 2$}
+
+% =========================================================== Q11
+\sol{11}{$f'(x) = 3x^2 + 12x - 15$. Horizontal tangents at $x = a$ and $x = b$, $a < b$.
+(a) Find $a, b$. (b) Max or min at $x = a$? (c) $f''(c) = 0$: find $c$. (d) Inflexion at $x = c$?
+(e) Given $f(-2) = 36$, find $f(x)$.}
+
+\prt{(a)}
+Horizontal tangent means $f'(x) = 0$:
+\[
+  3x^2 + 12x - 15 = 3(x^2 + 4x - 5) = 3(x + 5)(x - 1) = 0 \;\Rightarrow\; x = -5 \text{ or } x = 1
+\]
+\ans{$a = -5$, \ $b = 1$}
+
+\prt{(b)}
+From the sign diagram, $f'$ changes from $+$ to $-$ at $x = a$. So $f$ is increasing and then decreasing.
+\ans{a local maximum at $x = a$, because $f'$ changes sign from positive to negative}
+
+\prt{(c)}
+\[
+  f''(x) = 6x + 12 = 0 \;\Rightarrow\; x = -2
+\]
+\ans{$c = -2$}
+
+\prt{(d)}
+From the diagram, $f''$ changes from $-$ to $+$ at $x = c$, so the concavity changes from down to up.
+\ans{yes, a point of inflexion, because $f''$ changes sign at $x = c$}
+\why{$f''(c) = 0$ on its own is not enough. The reason must be the change of sign.}
+
+\prt{(e)}
+$f$ is an antiderivative of $f'$:
+\[
+  f(x) = x^3 + 6x^2 - 15x + C
+\]
+Use $f(-2) = 36$:
+\[
+  (-2)^3 + 6(-2)^2 - 15(-2) + C = -8 + 24 + 30 + C = 46 + C = 36 \;\Rightarrow\; C = -10
+\]
+\ans{$f(x) = x^3 + 6x^2 - 15x - 10$}
+
+% =========================================================== Q12
+\sol{12}{$f(x) = ax^3 + bx^2 + cx + d$ has a point of inflexion at $(-2,\ -2c + d + 24)$.
+(a) Show $a = \frac32$, $b = 9$. (b) Tangents at $x = -3$ and $x = k$ are horizontal: (i) show $c = \frac{27}{2}$,
+(ii) find $k$, (iii) max or min at $x = k$? (c) Show the tangent at $x = -3$ passes through the $y$-intercept P.}
+
+\prt{(a)}
+\[
+  f'(x) = 3ax^2 + 2bx + c, \qquad f''(x) = 6ax + 2b
+\]
+\textbf{Inflexion at $x = -2$}, so $f''(-2) = 0$:
+\[
+  -12a + 2b = 0 \;\Rightarrow\; b = 6a \qquad (1)
+\]
+\textbf{The point is on the curve:} $f(-2) = -2c + d + 24$:
+\[
+  -8a + 4b - 2c + d = -2c + d + 24 \;\Rightarrow\; -8a + 4b = 24 \qquad (2)
+\]
+Substitute (1) into (2): \ $-8a + 24a = 24 \Rightarrow 16a = 24 \Rightarrow a = \frac32$, \ and so $b = 6\cdot\frac32 = 9$.
+\ans{$a = \frac32$, \ $b = 9$, as required}
+
+\prt{(b)}
+Now $f'(x) = \frac92 x^2 + 18x + c$.
+
+(i) Horizontal tangent at $x = -3$, so $f'(-3) = 0$:
+\[
+  \tfrac92(9) + 18(-3) + c = \tfrac{81}{2} - 54 + c = 0 \;\Rightarrow\; c = 54 - \tfrac{81}{2} = \tfrac{27}{2}
+\]
+(ii) Solve $f'(x) = 0$:
+\[
+  \tfrac92 x^2 + 18x + \tfrac{27}{2} = \tfrac92\left(x^2 + 4x + 3\right) = \tfrac92(x + 1)(x + 3) = 0
+\]
+The other root is $x = -1$. \ \textbf{Answer:} $k = -1$
+
+(iii) $f''(x) = 9x + 18$, so $f''(-1) = 9 > 0$.
+\ans{a local minimum at $x = k$, because $f''(k) > 0$}
+
+\prt{(c)}
+P is where the graph meets the $y$-axis: $P = (0, f(0)) = (0, d)$.
+
+The tangent at $x = -3$ is horizontal, so it is the line $y = f(-3)$:
+\[
+  f(-3) = \tfrac32(-27) + 9(9) + \tfrac{27}{2}(-3) + d = -\tfrac{81}{2} + 81 - \tfrac{81}{2} + d = d
+\]
+So the tangent is $y = d$, which passes through $P(0, d)$. \why{(This was a ``show that''.)}
+
+% =========================================================== Q13
+\sol{13}{$y = \tan(1 - \mathrm{e}^{3x})$. (a) Show $\frac{\dd y}{\dd x} = -3\mathrm{e}^{3x}(1 + y^2)$.
+(b) Show $\frac{\dd^2y}{\dd x^2} = -9$ when $x = 0$. (d) Hence or otherwise find
+$\displaystyle\lim_{x\to0}\frac{\tan(1 - \mathrm{e}^{3x})}{x}$.}
+
+\prt{(a)}
+Chain rule: the outside is $\tan(\,\cdot\,)$ and the inside is $1 - \mathrm{e}^{3x}$.
+\[
+  \frac{\dd y}{\dd x} = \sec^2(1 - \mathrm{e}^{3x})\cdot\frac{\dd}{\dd x}\big(1 - \mathrm{e}^{3x}\big)
+  = \sec^2(1 - \mathrm{e}^{3x})\cdot\big(-3\mathrm{e}^{3x}\big)
+\]
+Use $\sec^2 u = 1 + \tan^2 u$, and $\tan(1 - \mathrm{e}^{3x}) = y$:
+\[
+  \frac{\dd y}{\dd x} = -3\mathrm{e}^{3x}\big(1 + \tan^2(1 - \mathrm{e}^{3x})\big) = -3\mathrm{e}^{3x}(1 + y^2)
+\]
+
+\prt{(b)}
+Differentiate $\frac{\dd y}{\dd x} = -3\mathrm{e}^{3x}(1 + y^2)$ again with the product rule. Remember that $y$ is a
+function of $x$, so $\frac{\dd}{\dd x}(y^2) = 2y\frac{\dd y}{\dd x}$:
+\[
+  \frac{\dd^2 y}{\dd x^2} = -9\mathrm{e}^{3x}(1 + y^2) - 3\mathrm{e}^{3x}\cdot 2y\frac{\dd y}{\dd x}
+\]
+At $x = 0$: \ $y = \tan(1 - 1) = \tan 0 = 0$, \ and $\frac{\dd y}{\dd x} = -3(1)(1 + 0) = -3$. So
+\[
+  \frac{\dd^2 y}{\dd x^2} = -9(1)(1 + 0) - 3(1)(2)(0)(-3) = -9
+\]
+
+\prt{(d)}
+At $x = 0$ the top is $\tan 0 = 0$ and the bottom is $0$: the form is $\frac00$. Use L'H\^{o}pital's rule. The derivative of
+the top is exactly $\frac{\dd y}{\dd x}$ from (a):
+\[
+  \lim_{x\to0}\frac{\tan(1 - \mathrm{e}^{3x})}{x} = \lim_{x\to0}\frac{-3\mathrm{e}^{3x}(1 + y^2)}{1} = -3(1)(1 + 0) = -3
+\]
+\ans{$-3$}
+
+% =========================================================== Q14
+\sol{14}{Trapezoid ABCD inscribed in a semicircle of radius $2$\,cm, with angle $\theta$ as shown. Its area is the sum of three
+triangles. (a) Area when $\theta = \frac\pi6$. (b) $A(\theta) = a\sin\theta + b\sin2\theta$. (c) $A'(\theta)$ and the
+maximum area. (d) What happens as $\theta \to \frac\pi2$?}
+
+\prt{Set-up: the three triangles}
+Each triangle has two sides equal to the radius, $\mathrm{OA} = \mathrm{OB} = \mathrm{OC} = \mathrm{OD} = 2$.
+Use $\text{Area} = \frac12 ab\sin C$, so a triangle with angle $\varphi$ at O has area
+$\frac12(2)(2)\sin\varphi = 2\sin\varphi$.
+\begin{itemize}\itemsep1pt
+  \item $\triangle\mathrm{OCD}$ has angle $\theta$ at O, so its area is $2\sin\theta$.
+  \item $\triangle\mathrm{OAB}$ has angle $\theta$ at O by symmetry, so its area is $2\sin\theta$.
+  \item $\triangle\mathrm{OBC}$ has angle $\pi - 2\theta$ at O, so its area is $2\sin(\pi - 2\theta) = 2\sin2\theta$.
+\end{itemize}
+
+\prt{(a)}
+\[
+  A = 2\sin\tfrac\pi6 + 2\sin\tfrac\pi6 + 2\sin\tfrac\pi3 = 1 + 1 + \sqrt3 = 2 + \sqrt3
+\]
+\ans{$2 + \sqrt3$ cm$^2$}
+
+\prt{(b)}
+\[
+  A(\theta) = 4\sin\theta + 2\sin2\theta
+\]
+\ans{$A(\theta) = 4\sin\theta + 2\sin2\theta$ \ ($a = 4$, $b = 2$)}
+
+\prt{(c)}
+(i) \ $A'(\theta) = 4\cos\theta + 4\cos2\theta$ \ (chain rule on $\sin2\theta$).
+
+(ii) Set $A'(\theta) = 0$ and use $\cos2\theta = 2\cos^2\theta - 1$:
+\[
+  4\cos\theta + 4(2\cos^2\theta - 1) = 0 \;\Rightarrow\; 2\cos^2\theta + \cos\theta - 1 = 0
+  \;\Rightarrow\; (2\cos\theta - 1)(\cos\theta + 1) = 0
+\]
+$\cos\theta = -1$ is impossible for $0 < \theta < \frac\pi2$, so $\cos\theta = \frac12$, giving $\theta = \frac\pi3$.
+
+\textbf{Check that it is a maximum:} $A''(\theta) = -4\sin\theta - 8\sin2\theta$, and
+$A''\!\left(\frac\pi3\right) = -2\sqrt3 - 4\sqrt3 = -6\sqrt3 < 0$.
+\[
+  A\!\left(\tfrac\pi3\right) = 4\cdot\tfrac{\sqrt3}{2} + 2\cdot\tfrac{\sqrt3}{2} = 2\sqrt3 + \sqrt3 = 3\sqrt3
+\]
+\ans{$A'(\theta) = 4\cos\theta + 4\cos2\theta$; \ maximum area $= 3\sqrt3$ cm$^2$}
+
+\prt{(d)}
+(i) As $\theta \to \frac\pi2$, B and C both move to the top of the semicircle, $(0, 2)$, so BC shrinks to a point.
+The trapezoid becomes a triangle with base AD and its top vertex at $(0, 2)$.
+
+(ii) $k = 4\sin\frac\pi2 + 2\sin\pi = 4 + 0 = 4$. \why{Check: a triangle with base $4$ and height $2$ has area $4$.}
+\ans{it becomes a triangle; \ $k = 4$}
+
+% =========================================================== Q15
+\sol{15}{PR $= 400$\,m, PQ $= 1000$\,m, $\angle\mathrm{PRX} = \theta$. Astrid walks R$\to$X at $0.8$\,m\,s$^{-1}$ and then jogs X$\to$Q at
+$1.2$\,m\,s$^{-1}$. RX $= 400\sec\theta$, XQ $= 1000 - 400\tan\theta$. (a) Show $T = 500\sec\theta + \frac{2500 - 1000\tan\theta}{3}$.
+(b) Find $\frac{\dd T}{\dd\theta}$. (c) For the shortest time, show PX $= 160\sqrt5$\,m.}
+
+\prt{(a)}
+$\text{time} = \dfrac{\text{distance}}{\text{speed}}$ for each stage:
+\[
+  T = \frac{400\sec\theta}{0.8} + \frac{1000 - 400\tan\theta}{1.2}
+  = 500\sec\theta + \frac{10(1000 - 400\tan\theta)}{12}
+  = 500\sec\theta + \frac{2500 - 1000\tan\theta}{3}
+\]
+\why{(The last step multiplies the top and bottom by $\frac{10}{4}$: $\frac{10000 - 4000\tan\theta}{12} = \frac{2500 - 1000\tan\theta}{3}$.)}
+
+\prt{(b)}
+Use $\dfrac{\dd}{\dd\theta}\sec\theta = \sec\theta\tan\theta$ and $\dfrac{\dd}{\dd\theta}\tan\theta = \sec^2\theta$:
+\[
+  \frac{\dd T}{\dd\theta} = 500\sec\theta\tan\theta - \frac{1000}{3}\sec^2\theta
+\]
+\ans{$\dfrac{\dd T}{\dd\theta} = 500\sec\theta\tan\theta - \dfrac{1000}{3}\sec^2\theta$}
+
+\prt{(c)}
+\textbf{Shortest time:} set $\dfrac{\dd T}{\dd\theta} = 0$:
+\[
+  500\sec\theta\tan\theta = \frac{1000}{3}\sec^2\theta
+\]
+Divide both sides by $\sec\theta$ (never zero):
+\[
+  500\tan\theta = \frac{1000}{3}\sec\theta \;\Rightarrow\; \frac{\tan\theta}{\sec\theta} = \frac{1000}{3\cdot500} = \frac23
+\]
+Since $\dfrac{\tan\theta}{\sec\theta} = \dfrac{\sin\theta}{\cos\theta}\cdot\cos\theta = \sin\theta$, this gives $\sin\theta = \frac23$.
+
+\textbf{Find $\tan\theta$:} $\theta$ is acute, so $\cos\theta = \sqrt{1 - \frac49} = \frac{\sqrt5}{3}$, and
+$\tan\theta = \dfrac{2/3}{\sqrt5/3} = \dfrac{2}{\sqrt5}$.
+
+\textbf{Find PX:} in right-angled triangle RPX (right angle at P), $\mathrm{PX} = \mathrm{PR}\tan\theta$:
+\[
+  \mathrm{PX} = 400\cdot\frac{2}{\sqrt5} = \frac{800}{\sqrt5} = \frac{800\sqrt5}{5} = 160\sqrt5
+\]
+\why{Check: $\tan\theta = \frac{2}{\sqrt5} \approx 0.89$, which is within $0 < \tan\theta \le \frac52$.}
+\ans{PX $= 160\sqrt5$ m, as required}
+
+\end{document}

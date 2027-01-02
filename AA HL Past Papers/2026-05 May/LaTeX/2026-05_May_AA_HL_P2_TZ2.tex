@@ -1,0 +1,401 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt} % keep inline fractions off the line above
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n (pages are broken by hand with \newpage)
+\newenvironment{question}[1]{\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{question*}{n}{Section X} : same, with a section heading above the question
+\newenvironment{question*}[2]{\begin{center}\large\bfseries #2\end{center}\vspace{0.3em}
+  \begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \cont{n} : carry on with question n at the top of a new page
+\newcommand{\cont}[1]{\newpage\textbf{(Question #1 continued)}\par\vspace{0.6em}}
+% \wk{w} : blank working space; spaces on a page share the free height in proportion to w
+\newcommand{\wk}[1]{\par\vspace{\stretch{#1}}}
+\newcommand{\nts}{\hfill\textbf{diagram not to scale}\par}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\maxmark}[1]{[Maximum mark: #1]\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IB Mathematics: Analysis and Approaches HL\\[2pt]
+Paper 2 --- May 2026 (TZ2)\par}
+\vspace{0.4em}
+{\large About 95 minutes \quad$\cdot$\quad Graphic display calculator required\par}
+\end{center}
+\vspace{1em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\vspace{1em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.15em]
+  \item Do not open this examination paper until instructed to do so.
+  \item A graphic display calculator is required for this paper.
+  \item Section A (Questions 1, 2, 3, 4, 7 and 8): answer all questions.
+  \item Section B (Questions 10, 11 and 12): answer all questions.
+  \item Unless otherwise stated in the question, all numerical answers should be given exactly
+        or correct to three significant figures.
+  \item A clean copy of the mathematics: analysis and approaches HL formula booklet is required for this paper.
+  \item Full marks are not necessarily awarded for a correct answer with no working.
+        Answers must be supported by working and/or explanations.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 6 \\ \hline
+2 & & 6 \\ \hline
+3 & & 3 \\ \hline
+4 & & 6 \\ \hline
+7 & & 6 \\ \hline
+8 & & 8 \\ \hline
+10 & & 15 \\ \hline
+11 & & 21 \\ \hline
+12 & & 16 \\ \hline
+Total & & 87 \\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+{\footnotesize Adapted from the full 2-hour, 110-mark paper. Omitted (integration and later topics):
+Questions 5, 6 and 9, Question 3(b) and Question 12(e)(ii). Original question numbers and part letters are kept so that they match the markscheme.\par
+\vspace{0.4em}
+Source: IB Mathematics: analysis and approaches HL Paper 2, May 2026, Time Zone 2
+(2226--5021). \copyright\ International Baccalaureate Organization 2026.\par}
+
+% ================================================================ SECTION A
+% ---------------------------------------------------------------- Q1
+\newpage
+\begin{question*}{1}{Section A}
+\maxmark{6}
+The following table shows the number of books read by a group of students at a certain school in a month.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Books read} & \textbf{Frequency} \\ \hline
+$0$ & $3$ \\ \hline
+$1$ & $8$ \\ \hline
+$2$ & $12$ \\ \hline
+$3$ & $15$ \\ \hline
+$4$ & $10$ \\ \hline
+$5$ & $7$ \\ \hline
+$6$ & $4$ \\ \hline
+$7$ & $1$ \\ \hline
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item Write down the mode. \mk{1}
+  \wk{0.6}
+  \item Find
+  \begin{enumerate}
+    \item the mean;
+    \wk{1}
+    \item the median;
+    \wk{0.8}
+    \item the standard deviation. \mk{3}
+    \wk{0.8}
+  \end{enumerate}
+  \item Draw a box and whisker diagram that represents the number of books read on the scale below. \mk{2}
+
+  \vspace{2.6cm}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw (-0.4,0) -- (10.9,0);
+    \foreach \i in {0,...,7} \draw ({1.5*\i},0.12) -- ({1.5*\i},-0.12) node[below] {$\i$};
+    \node at (5.25,-0.95) {books read};
+  \end{tikzpicture}
+  \end{center}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q2
+\newpage
+\begin{question}{2}
+\maxmark{6}
+A closed cylindrical container has base radius $r$\,cm and height $h$\,cm. The container has a volume of
+$500\,\mathrm{cm^3}$.
+\begin{enumerate}
+  \item Show that $h = \dfrac{500}{\pi r^2}$. \mk{1}
+  \wk{1}
+\end{enumerate}
+Let the total external surface area of the cylinder be $A\,\mathrm{cm^2}$.
+\begin{enumerate}[resume]
+  \item Show that $A = 2\pi r^2 + \dfrac{1000}{r}$. \mk{2}
+  \wk{1.5}
+  \item By using a graph, or otherwise,
+  \begin{enumerate}
+    \item find the minimum value of $A$;
+    \wk{1.8}
+    \item write down the corresponding value of $r$. \mk{3}
+    \wk{0.8}
+  \end{enumerate}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q3 (part (b) omitted)
+\begin{question}{3}
+\maxmark{3}
+The velocity, $v\,\mathrm{m\,s^{-1}}$, of a particle at time $t$ seconds, is given by
+$v = 10\left(\dfrac{t^2}{5} - \mathrm{e}^{-0.2t}\right)$ for $t \ge 0$.
+\begin{enumerate}
+  \item Find the initial velocity of the particle. \mk{1}
+  \wk{1}
+  \item[(c)] Find the time when the acceleration of the particle is $19.3\,\mathrm{m\,s^{-2}}$. \mk{2}
+  \wk{2}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\newpage
+\begin{question}{4}
+\maxmark{6}
+Consider a binomial random variable, $X$, such that $X \sim \mathrm{B}(15, p)$, where $p \ne 0$.
+
+The mean of the distribution is three times as large as the standard deviation.
+\begin{enumerate}
+  \item Find $p$. \mk{3}
+  \wk{3}
+  \item Find $\mathrm{P}(X = 9 \mid X > 6)$. \mk{3}
+  \wk{3}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+\maxmark{6}
+Consider the following system of linear equations
+\begin{align*}
+  2x - y + z &= 1\\
+  2x - 3y - z &= 3\\
+  4x - 3y + z &= k
+\end{align*}
+\begin{enumerate}
+  \item Find the value of $k$ for which the system of equations has an infinite number of solutions. \mk{3}
+  \wk{3}
+\end{enumerate}
+For the value of $k$ found in part (a),
+\begin{enumerate}[resume]
+  \item
+  \begin{enumerate}
+    \item interpret this result geometrically;
+    \wk{1}
+    \item express the solution to the system of equations in parametric form. \mk{3}
+    \wk{2.3}
+  \end{enumerate}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q8
+\newpage
+\begin{question}{8}
+\maxmark{8}
+Consider the function defined by $f(x) = \dfrac{ax}{bx^2 + c}$ for $x \in \mathbb{R}$, where $a, b, c > 0$.
+\begin{enumerate}
+  \item Show algebraically that $f(x)$ is an odd function. \mk{2}
+  \wk{1.5}
+\end{enumerate}
+The graph of $y = f(x)$ is shown below. Point $(1, 2)$ is a local maximum and point $(-1, -2)$ is a local
+minimum.
+
+\begin{center}
+\begin{tikzpicture}[xscale=0.8, yscale=0.6, >=Stealth]
+  \draw[gray!50, very thin, step=0.5] (-6,-4) grid (6,4);
+  \draw[gray, thin, step=2] (-6,-4) grid (6,4);
+  \draw[<->] (-6.8,0) -- (6.8,0) node[right] {$x$};
+  \draw[<->] (0,-4.6) -- (0,4.6) node[above] {$y$};
+  \draw[very thick, domain=-6.7:6.7, samples=300] plot (\x,{4*\x/(\x*\x+1)});
+  \foreach \x in {2,4,6} \node[below, fill=white, inner sep=1pt, yshift=-2pt] at (\x,0) {$\x$};
+  \foreach \x in {-6,-4,-2} \node[above, fill=white, inner sep=1pt, yshift=2pt] at (\x,0) {$\x$};
+  \foreach \y in {-4,2,4} \node[left, fill=white, inner sep=1pt, xshift=-2pt] at (0,\y) {$\y$};
+  \node[right, fill=white, inner sep=1pt, xshift=2pt] at (0,-2) {$-2$};
+  \fill (1,2) circle [x radius=2pt, y radius=2.7pt] (-1,-2) circle [x radius=2pt, y radius=2.7pt];
+  \node[above right, fill=white, inner sep=1pt, xshift=2pt, yshift=3pt] at (1,2) {$(1, 2)$};
+  \node[below left, fill=white, inner sep=1pt, xshift=-2pt, yshift=-3pt] at (-1,-2) {$(-1, -2)$};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[resume]
+  \item
+  \begin{enumerate}
+    \item Show that $b = c$ and $a = 4b$.
+    \wk{4}
+    \item Hence, deduce that $f(x) = \dfrac{4x}{x^2 + 1}$. \mk{6}
+    \wk{1}
+  \end{enumerate}
+\end{enumerate}
+\end{question}
+
+% ================================================================ SECTION B
+% ---------------------------------------------------------------- Q10
+\newpage
+\begin{question*}{10}{Section B}
+\maxmark{15}
+The weights of red potatoes are normally distributed with mean $173$ grams and standard deviation $21$ grams.
+\begin{enumerate}
+  \item Find the probability that a randomly selected red potato weighs
+  \begin{enumerate}
+    \item less than $180$ grams;
+    \wk{1}
+    \item between $180$ grams and $200$ grams;
+    \wk{1}
+    \item between $180$ grams and $200$ grams given it weighs more than $180$ grams. \mk{6}
+    \wk{1.5}
+  \end{enumerate}
+\end{enumerate}
+
+\cont{10}
+The weights of purple potatoes are normally distributed with mean $\mu$ grams and standard deviation
+$\sigma$ grams.
+
+The probability that a purple potato weighs less than $170$ grams is $0.62102$.
+
+The probability that a purple potato weighs between $170$ grams and $180$ grams is $0.23799$.
+\begin{enumerate}[start=2]
+  \item Find the mean, $\mu$, and standard deviation, $\sigma$, of purple potatoes. \mk{6}
+  \wk{2}
+\end{enumerate}
+Joli has one bag of red potatoes and one bag of purple potatoes.
+
+Joli randomly selects one potato from each bag.
+\begin{enumerate}[start=3]
+  \item Find the probability that at least one of these potatoes weighs more than $180$ grams. \mk{3}
+  \wk{1}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q11
+\newpage
+\begin{question}{11}
+\maxmark{21}
+Consider the points $\mathrm{A}(1, 2, 3)$, $\mathrm{B}(2, -1, 5)$ and $\mathrm{C}(4, 1, 3)$.
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Find $\overrightarrow{\mathrm{AB}} \times \overrightarrow{\mathrm{AC}}$.
+    \wk{1.5}
+    \item Hence, or otherwise, find the area of triangle ABC. \mk{5}
+    \wk{1}
+  \end{enumerate}
+\end{enumerate}
+The points A, B and C form the triangular base of a right-pyramid with vertex H. This is shown in the
+following diagram.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+  \coordinate (A) at (0,0); \coordinate (H) at (2.65,4.13);
+  \coordinate (B) at (3.9,-1.47); \coordinate (C) at (4.82,1.38);
+  \coordinate (M) at ($(B)!0.5!(C)$); \coordinate (K) at ($(A)!0.6667!(M)$);
+  \draw[thick] (A) -- (H) -- (C) -- (B) -- cycle;
+  \draw[thick] (H) -- (B);
+  \draw[dashed] (A) -- (C) (A) -- (M);
+  \fill (K) circle (1.5pt);
+  \node[left] at (A) {$\mathrm{A}(1, 2, 3)$};
+  \node[below right] at (B) {$\mathrm{B}(2, -1, 5)$};
+  \node[right] at (C) {$\mathrm{C}(4, 1, 3)$};
+  \node[above] at (H) {H}; \node[above] at (K) {K}; \node[right] at (M) {M};
+\end{tikzpicture}
+\end{center}
+
+M is the midpoint of [BC] and point K lies on [AM] such that
+$\overrightarrow{\mathrm{AK}} = \dfrac{2}{3}\overrightarrow{\mathrm{AM}}$.
+\begin{enumerate}[resume]
+  \item Show that K has coordinates $\left(\dfrac{7}{3}, \dfrac{2}{3}, \dfrac{11}{3}\right)$. \mk{3}
+  \wk{1.5}
+\end{enumerate}
+
+\cont{11}
+The plane $\Pi$ contains the points A, B and C.
+
+The Cartesian equation of $\Pi$ is $x + 3y + 4z = 19$.
+
+The line $L_1$ is perpendicular to $\Pi$ and passes through K.
+\begin{enumerate}[start=3]
+  \item Write down a vector equation of $L_1$ in the form
+        $\boldsymbol{r} = \boldsymbol{p} + s\boldsymbol{d}$, where $s \in \mathbb{R}$. \mk{1}
+  \wk{0.5}
+\end{enumerate}
+The point $\mathrm{H}\left(2, -\dfrac{1}{3}, \dfrac{7}{3}\right)$ lies on $L_1$.
+\begin{enumerate}[start=4]
+  \item Find the volume of the pyramid ABCH. \mk{3}
+  \wk{2}
+\end{enumerate}
+
+\cont{11}
+The line $L_2$ has vector equation
+$\boldsymbol{r} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t\begin{pmatrix} 1 \\ -3 \\ -2 \end{pmatrix}$
+where $t \in \mathbb{R}$.
+
+Let $\alpha$ be the acute angle that $L_2$ makes with $\Pi$.
+\begin{enumerate}[start=5]
+  \item Find $\alpha$, correct to the nearest degree. \mk{3}
+  \wk{1}
+  \item Show that the lines $L_1$ and $L_2$ are skew. \mk{6}
+  \wk{2}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q12 (part (e)(ii) omitted)
+\newpage
+\begin{question}{12}
+\maxmark{16}
+Consider the function $f(x) = 2\arctan(x-1) + \dfrac{\pi}{2}$ where $x \in \mathbb{R}$.
+\begin{enumerate}
+  \item Sketch the graph of $y = f(x)$, clearly indicating any asymptotes with their equations. \mk{3}
+  \wk{3}
+  \item
+  \begin{enumerate}
+    \item Describe a sequence of transformations that transform the graph of $y = \arctan x$ to the graph
+          of $y = 2\arctan(x-1) + \dfrac{\pi}{2}$ for $x \in \mathbb{R}$.
+    \wk{2}
+    \item Write down the coordinates of the point of inflexion on the graph of $y = f(x)$. \mk{4}
+    \wk{0.7}
+  \end{enumerate}
+\end{enumerate}
+
+\cont{12}
+\begin{enumerate}[start=3]
+  \item
+  \begin{enumerate}
+    \item Find $f^{-1}(x)$ and state its domain.
+    \wk{3}
+    \item Find the coordinates of the point of intersection of the graphs $y = f(x)$ and
+          $y = f^{-1}(x)$ for $x > 0$. \mk{6}
+    \wk{1.5}
+  \end{enumerate}
+  \item Find the equation of the tangent to the graph of $y = f(x)$ at $x = 3$. \mk{2}
+  \wk{2}
+\end{enumerate}
+This tangent intersects the graph of $y = f(x)$ at the point P.
+\begin{enumerate}[start=5]
+  \item Find the coordinates of P. \mk{1}
+  \wk{1}
+\end{enumerate}
+\end{question}
+
+\end{document}

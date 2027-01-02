@@ -1,0 +1,166 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,enumitem,needspace}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=(\alph*),leftmargin=2.1em,itemsep=3pt,topsep=3pt}
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil[#1]\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcounter{q}
+\newcommand{\Q}[2]{\par\needspace{7\baselineskip}\vspace{11pt}\refstepcounter{q}\textbf{\theq.}~\textbf{#1}\hfill{\small\itshape #2}\par\nopagebreak}
+\newcounter{s}
+\newcommand{\Sol}{\par\needspace{4\baselineskip}\vspace{9pt}\refstepcounter{s}\textbf{\thes.}~}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zp}{\mathbb{Z}^+}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3pt}
+\begin{center}
+{\LARGE\bfseries Mixed Theorem Practice}\\[4pt]
+11 questions, 99 marks. No calculator. Worked solutions start on page~\pageref{sols}.
+\end{center}
+Before you start each question, decide which theorem you would use and why. The solutions name the theorem.
+
+\Q{}{}
+Let $A$, $B$, $C$ be positive constants. Prove that the equation
+\[\frac A{x-1}+\frac B{x-2}+\frac C{x-3}=0\]
+has exactly two real solutions, and state an interval containing each. \mk{7}
+
+\Q{}{}
+\begin{enumerate}
+\item Prove that $e^x>1+x$ for all $x\ne0$. Treat $x>0$ and $x<0$ separately. \mk{6}
+\item By choosing a suitable value of $x$, prove that $e^\pi>\pi^e$. \mk{4}
+\end{enumerate}
+
+\Q{}{}
+Find each limit.
+\begin{enumerate}
+\item $\displaystyle\lim_{n\to\infty}\left(\frac1{\sqrt{n^2+1}}+\frac1{\sqrt{n^2+2}}+\cdots+\frac1{\sqrt{n^2+n}}\right)$ \mk{5}
+\item $\displaystyle\lim_{n\to\infty}\left(\frac1{n^2+1}+\frac2{n^2+2}+\cdots+\frac n{n^2+n}\right)$ \mk{5}
+\end{enumerate}
+
+\Q{}{}
+Prove that the equation $2^x=x^2+1$ has exactly three real solutions. \mk{9}
+
+\Q{}{}
+A function $f$ satisfies $f(0)=0$ and $f'(x)=\dfrac1{1+(f(x))^2}$ for all $x\in\R$.
+\begin{enumerate}
+\item Prove that $0<f(x)<x$ for all $x>0$. \mk{5}
+\item Hence prove that $f(x)>\dfrac x{1+x^2}$ for all $x>0$. \mk{4}
+\end{enumerate}
+
+\Q{}{}
+$f$ is continuous on $\left[0,\frac\pi2\right]$.
+\begin{enumerate}
+\item Prove that there exists $n\in\Zp$ such that $f(x)+n\cos x=n\sin x$ has a solution in $\left(0,\frac\pi2\right)$. \mk{7}
+\item Give an example of $f$ for which there is no solution when $n=1$. Justify your answer. \mk{3}
+\end{enumerate}
+
+\Q{}{}
+The constants $a$, $b$, $c$ satisfy $\dfrac a3+\dfrac b2+c=0$. Prove that $ax^2+bx+c=0$ has at least one root in $(0,1)$. \mk{5}
+
+\Q{}{}
+Use $\sin\alpha-\sin\beta=2\sin\dfrac{\alpha-\beta}2\cos\dfrac{\alpha+\beta}2$ and $|\sin\theta|\le|\theta|$ to find $\displaystyle\lim_{x\to\infty}\left(\sin\sqrt{x+1}-\sin\sqrt x\right)$. \mk{6}
+
+\Q{}{}
+\begin{enumerate}
+\item Prove that, for $x>0$,
+\[\frac1{3(x+1)^{2/3}}<\sqrt[3]{x+1}-\sqrt[3]x<\frac1{3x^{2/3}}.\] \mk{6}
+\item Hence find $\displaystyle\lim_{x\to\infty}x^{2/3}\left(\sqrt[3]{x+1}-\sqrt[3]x\right)$. \mk{4}
+\end{enumerate}
+
+\Q{}{}
+\begin{enumerate}
+\item $f$ is continuous on $[0,1]$ and $f(0)=f(1)$. Prove that $f(c)=f\!\left(c+\frac13\right)$ for some $c\in\left[0,\frac23\right]$. \mk{8}
+\item A runner covers $6$~km in $30$ minutes, not necessarily at a constant speed. Prove that there is some $5$-minute period in which they cover exactly $1$~km. \mk{5}
+\end{enumerate}
+
+\Q{}{}
+$f$ is continuous on $[0,1]$ and differentiable on $(0,1)$, with $f(0)=0$ and $f(1)=1$.
+\begin{enumerate}
+\item Prove that $f(a)=1-a$ for some $a\in(0,1)$. \mk{4}
+\item Hence prove that there are two \emph{different} numbers $p,q\in(0,1)$ with $f'(p)\,f'(q)=1$. \mk{6}
+\end{enumerate}
+
+\newpage
+\begin{center}{\LARGE\bfseries Worked Solutions}\label{sols}\end{center}
+
+\Sol \textbf{IVT} \hfill{\small\itshape Question 10 in the full set}\par\nopagebreak
+The left side is not continuous at $1,2,3$, so clear the denominators first. For $x\ne1,2,3$ the equation is equivalent to $p(x)=0$, where
+\[p(x)=A(x-2)(x-3)+B(x-1)(x-3)+C(x-1)(x-2).\]
+$p$ is a polynomial, so it is continuous. $p(1)=2A>0$, $p(2)=-B<0$, $p(3)=2C>0$. By the IVT, $p$ has a root in $(1,2)$ and another in $(2,3)$. Neither is $1$, $2$ or $3$, so both solve the original equation. $p$ is a quadratic (leading coefficient $A+B+C>0$), so it has at most two roots. Hence there are exactly two solutions, one in $(1,2)$ and one in $(2,3)$.
+
+\Sol \textbf{MVT} \hfill{\small\itshape Question 24 in the full set}\par\nopagebreak
+(a) $f(t)=e^t$ is continuous and differentiable everywhere.
+
+\emph{$x>0$:} the MVT on $[0,x]$ gives $e^x-1=xe^c$ with $0<c<x$. As $e^c>1$ and $x>0$, $xe^c>x$, so $e^x>1+x$.
+
+\emph{$x<0$:} the MVT on $[x,0]$ gives $1-e^x=(0-x)e^c$, so $e^x-1=xe^c$, with $x<c<0$. Now $e^c<1$, and multiplying by the negative number $x$ gives $xe^c>x$. So again $e^x>1+x$.
+
+(b) Take $x=\dfrac\pi e-1$, which is not $0$ since $\pi\ne e$. Then $e^{\pi/e-1}>\dfrac\pi e$. Multiply by $e$: $e^{\pi/e}>\pi$. Raise both (positive) sides to the power $e$: $e^\pi>\pi^e$.
+
+\Sol \textbf{Squeeze} \hfill{\small\itshape Question 5 in the full set}\par\nopagebreak
+(a) There are $n$ terms. The smallest is $\frac1{\sqrt{n^2+n}}$ and the largest is $\frac1{\sqrt{n^2+1}}$, so
+\[\frac n{\sqrt{n^2+n}}\le\text{sum}\le\frac n{\sqrt{n^2+1}}.\]
+These equal $\frac1{\sqrt{1+1/n}}$ and $\frac1{\sqrt{1+1/n^2}}$, which both tend to $1$. The limit is $\mathbf1$.
+
+(b) For $1\le k\le n$, $\dfrac k{n^2+n}\le\dfrac k{n^2+k}\le\dfrac k{n^2+1}$. Adding, with $1+2+\cdots+n=\frac{n(n+1)}2$,
+\[\frac12=\frac{n(n+1)}{2(n^2+n)}\le\text{sum}\le\frac{n(n+1)}{2(n^2+1)}\to\frac12.\]
+The limit is $\mathbf{\frac12}$. (Note that every individual term tends to $0$, but the sum does not.)
+
+\Sol \textbf{IVT and Rolle's theorem} \hfill{\small\itshape Question 17 in the full set}\par\nopagebreak
+Let $g(x)=2^x-x^2-1$, which is continuous and differentiable as often as we like.
+
+\emph{At least three.} $g(0)=0$ and $g(1)=0$. Also $g(4)=16-17=-1<0$ and $g(5)=32-26=6>0$, so by the IVT there is a third root in $(4,5)$.
+
+\emph{At most three.} Suppose $g$ had four or more roots. By Rolle's theorem between consecutive roots, $g'$ would have at least three roots, so $g''$ would have at least two, so $g'''$ would have at least one. But $g'''(x)=(\ln2)^3\,2^x>0$ for all $x$, a contradiction. So there are exactly three solutions.
+
+\Sol \textbf{MVT} \hfill{\small\itshape Question 23 in the full set}\par\nopagebreak
+(a) $f$ is differentiable everywhere, so it is also continuous. $f'(x)>0$ for all $x$, so $f$ is strictly increasing and $f(c)>f(0)=0$ for all $c>0$. For $x>0$, the MVT on $[0,x]$ gives $f(x)=f(x)-f(0)=xf'(c)$ for some $c\in(0,x)$. Since $f(c)>0$, $0<f'(c)=\dfrac1{1+(f(c))^2}<1$. Hence $0<f(x)<x$.
+
+(b) With the same $c$, part (a) gives $0<f(c)<c<x$. So $(f(c))^2<x^2$, and
+\[f(x)=\frac x{1+(f(c))^2}>\frac x{1+x^2}.\]
+
+\Sol \textbf{IVT} \hfill{\small\itshape Question 13 in the full set}\par\nopagebreak
+(a) Let $g(x)=f(x)+n\cos x-n\sin x$, continuous on $\left[0,\frac\pi2\right]$. Then $g(0)=f(0)+n$ and $g\!\left(\frac\pi2\right)=f\!\left(\frac\pi2\right)-n$. Choose a positive integer $n$ larger than both $|f(0)|$ and $\left|f\!\left(\frac\pi2\right)\right|$. Then $g(0)>0$ and $g\!\left(\frac\pi2\right)<0$, so by the IVT $g(c)=0$ for some $c\in\left(0,\frac\pi2\right)$.
+
+(b) Let $f(x)=5$. With $n=1$ we need $5+\cos x-\sin x=0$. But $\cos x\ge0$ and $\sin x\le1$ on this interval, so the left side is at least $4$. There is no solution.
+
+\Sol \textbf{Rolle's theorem} \hfill{\small\itshape Question 18 in the full set}\par\nopagebreak
+The condition looks like an antiderivative evaluated at $1$. Let $F(x)=\dfrac a3x^3+\dfrac b2x^2+cx$, a polynomial, so continuous and differentiable everywhere. $F(0)=0$ and $F(1)=\frac a3+\frac b2+c=0$. By Rolle's theorem $F'(t)=0$ for some $t\in(0,1)$, which says $at^2+bt+c=0$.
+
+\Sol \textbf{Squeeze} \hfill{\small\itshape Question 6 in the full set}\par\nopagebreak
+Since $\sqrt{x+1}-\sqrt x=\dfrac1{\sqrt{x+1}+\sqrt x}$ and $|\cos|\le1$,
+\[0\le\left|\sin\sqrt{x+1}-\sin\sqrt x\right|\le2\left|\sin\frac{\sqrt{x+1}-\sqrt x}2\right|\le\sqrt{x+1}-\sqrt x=\frac1{\sqrt{x+1}+\sqrt x}\to0.\]
+By the squeeze theorem the limit is $\mathbf0$.
+
+\Sol \textbf{MVT, then squeeze} \hfill{\small\itshape Question 22 in the full set}\par\nopagebreak
+(a) Let $f(t)=t^{1/3}$, continuous on $[x,x+1]$ and differentiable on $(x,x+1)$ since $x>0$. By the MVT, for some $c\in(x,x+1)$,
+\[\sqrt[3]{x+1}-\sqrt[3]x=f'(c)\cdot1=\frac1{3c^{2/3}}.\]
+Since $x<c<x+1$, $\dfrac1{3(x+1)^{2/3}}<\dfrac1{3c^{2/3}}<\dfrac1{3x^{2/3}}$.
+
+(b) Multiply by $x^{2/3}>0$:
+\[\frac13\left(\frac x{x+1}\right)^{2/3}<x^{2/3}\left(\sqrt[3]{x+1}-\sqrt[3]x\right)<\frac13.\]
+The left side tends to $\frac13$, so by the squeeze theorem the limit is $\mathbf{\frac13}$.
+
+\Sol \textbf{IVT} \hfill{\small\itshape Question 15 in the full set}\par\nopagebreak
+(a) Let $g(x)=f\!\left(x+\frac13\right)-f(x)$, continuous on $\left[0,\frac23\right]$. The trick is to add three values so that they cancel:
+\[g(0)+g\!\left(\tfrac13\right)+g\!\left(\tfrac23\right)=\left[f(\tfrac13)-f(0)\right]+\left[f(\tfrac23)-f(\tfrac13)\right]+\left[f(1)-f(\tfrac23)\right]=f(1)-f(0)=0.\]
+If one of the three is $0$, we have $c$ immediately. Otherwise they cannot all have the same sign, since they add to $0$. So $g$ is positive at one of these points and negative at another, and by the IVT $g(c)=0$ for some $c$ between them. Hence $f\!\left(c+\frac13\right)=f(c)$.
+
+(b) Let $d(t)$ be the distance in km after $t$ minutes, which is continuous. Let $g(t)=d(t+5)-d(t)-1$ for $0\le t\le25$. Then
+\[g(0)+g(5)+g(10)+g(15)+g(20)+g(25)=d(30)-d(0)-6=0.\]
+As in (a), either one of these is $0$ or two have opposite signs. In both cases (using the IVT in the second) $g(c)=0$ for some $c$, so exactly $1$~km is covered between $t=c$ and $t=c+5$.
+
+\Sol \textbf{IVT, then MVT} \hfill{\small\itshape Question 26 in the full set}\par\nopagebreak
+(a) Let $g(x)=f(x)+x-1$, continuous on $[0,1]$. $g(0)=-1<0$ and $g(1)=1>0$. By the IVT $g(a)=0$ for some $a\in(0,1)$, so $f(a)=1-a$.
+
+(b) Split the interval at $a$ and use the MVT on each piece. There are $p\in(0,a)$ and $q\in(a,1)$ with
+\[f'(p)=\frac{f(a)-f(0)}{a-0}=\frac{1-a}a,\qquad f'(q)=\frac{f(1)-f(a)}{1-a}=\frac{1-(1-a)}{1-a}=\frac a{1-a}.\]
+So $f'(p)f'(q)=1$, and $p<a<q$ means they are different.
+
+\vspace{12pt}{\small These are well-known textbook problems, extended ones, and questions written for this set. Sources are listed in the full 27-question set.}
+\end{document}

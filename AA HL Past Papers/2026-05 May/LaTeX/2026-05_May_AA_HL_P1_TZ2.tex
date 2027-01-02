@@ -1,0 +1,329 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt} % keep inline fractions off the line above
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n (pages are broken by hand with \newpage)
+\newenvironment{question}[1]{\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{question*}{n}{Section X} : same, with a section heading above the question
+\newenvironment{question*}[2]{\begin{center}\large\bfseries #2\end{center}\vspace{0.3em}
+  \begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \cont{n} : carry on with question n at the top of a new page
+\newcommand{\cont}[1]{\newpage\textbf{(Question #1 continued)}\par\vspace{0.6em}}
+% \wk{w} : blank working space; spaces on a page share the free height in proportion to w
+\newcommand{\wk}[1]{\par\vspace{\stretch{#1}}}
+\newcommand{\nts}{\hfill\textbf{diagram not to scale}\par}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\maxmark}[1]{[Maximum mark: #1]\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IB Mathematics: Analysis and Approaches HL\\[2pt]
+Paper 1 --- May 2026 (TZ2)\par}
+\vspace{0.4em}
+{\large About 85 minutes \quad$\cdot$\quad Calculator not permitted\par}
+\end{center}
+\vspace{1em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\vspace{1em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.15em]
+  \item Do not open this examination paper until instructed to do so.
+  \item You are not permitted access to any calculator for this paper.
+  \item Section A (Questions 1, 3, 4, 5, 6, 7 and 8): answer all questions.
+  \item Section B (Questions 10 and 12): answer all questions.
+  \item Unless otherwise stated in the question, all numerical answers should be given exactly
+        or correct to three significant figures.
+  \item A clean copy of the mathematics: analysis and approaches HL formula booklet is required for this paper.
+  \item Full marks are not necessarily awarded for a correct answer with no working.
+        Answers must be supported by working and/or explanations.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 6 \\ \hline
+3 & & 6 \\ \hline
+4 & & 6 \\ \hline
+5 & & 6 \\ \hline
+6 & & 5 \\ \hline
+7 & & 7 \\ \hline
+8 & & 7 \\ \hline
+10 & & 15 \\ \hline
+12 & & 22 \\ \hline
+Total & & 80 \\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+{\footnotesize Adapted from the full 2-hour, 110-mark paper. Omitted (integration and later topics):
+Questions 2, 9 and 11. Original question numbers and part letters are kept so that they match the markscheme.\par
+\vspace{0.4em}
+Source: IB Mathematics: analysis and approaches HL Paper 1, May 2026, Time Zone 2
+(2226--5020). \copyright\ International Baccalaureate Organization 2026.\par}
+
+% ================================================================ SECTION A
+% ---------------------------------------------------------------- Q1
+\newpage
+\begin{question*}{1}{Section A}
+\maxmark{6}
+A sector AOB of radius $r$\,cm, where $\mathrm{A\hat{O}B} = 1.5$ radians, is shown in the following diagram.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[thick] (0,0) -- (30:2.9) arc[start angle=30, end angle=-28, radius=2.9] -- cycle;
+  \draw (30:1.1) arc[start angle=30, end angle=-28, radius=1.1];
+  \node[left] at (0,0) {O};
+  \node[above right] at (30:2.9) {A};
+  \node[below right] at (-28:2.9) {B};
+  \node[above] at (30:1.5) {$r$};
+  \node at (1.55,0.05) {$1.5$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Find an expression for the length of arc AB in terms of $r$.
+    \wk{1}
+    \item Hence, find an expression for the perimeter of sector AOB in terms of $r$. \mk{2}
+    \wk{1}
+  \end{enumerate}
+  \item Given that the perimeter of the sector AOB is $14$\,cm, find the value of $r$. \mk{2}
+  \wk{1.3}
+  \item Hence, find the area of sector AOB. \mk{2}
+  \wk{1.3}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q3
+\newpage
+\begin{question}{3}
+\maxmark{6}
+The functions $f$ and $g$ are defined by
+\begin{align*}
+  f(x) &= x^2 + 5x,\ x \in \mathbb{R}\\
+  g(x) &= \mathrm{e}^x - 10,\ x \in \mathbb{R}.
+\end{align*}
+Find the value of $x$ for which $(f \circ g)(x) = 50$.
+\wk{6.5}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\newpage
+\begin{question}{4}
+\maxmark{6}
+Consider the function $f(x) = x^3 + 3x^2 - 2$, where $x \in \mathbb{R}$.
+
+The following diagram shows part of the curve $y = f(x)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.58]
+  \draw[gray!60, thin] (-5,-5) grid (5,5);
+  \draw[->, >=Stealth] (-5.4,0) -- (5.6,0) node[right] {$x$};
+  \draw[->, >=Stealth] (0,-5.4) -- (0,5.6) node[above] {$y$};
+  \begin{scope}
+    \clip (-5,-5) rectangle (5,5);
+    \draw[thick, domain=-3.4:1.45, samples=200] plot (\x,{\x*\x*\x+3*\x*\x-2});
+  \end{scope}
+  \node[below] at (-5,0) {$-5$}; \node[below] at (5,0) {$5$};
+  \node[left] at (0,5) {$5$}; \node[left] at (0,-5) {$-5$};
+\end{tikzpicture}
+\end{center}
+
+One root of the equation $f(x) = 0$ is $x = -1$.
+\begin{enumerate}
+  \item Find the values of the other two roots of the equation $f(x) = 0$. \mk{4}
+  \wk{4}
+  \item Hence, write down the three roots of the equation $f\left(\dfrac{x}{2}\right) = 0$. \mk{2}
+  \wk{1.5}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q5
+\newpage
+\begin{question}{5}
+\maxmark{6}
+Consider
+\[
+  \sum_{n=2}^{8}\ln\left(1-\frac{1}{n}\right) = \ln\left(1-\frac{1}{2}\right) + \ln\left(1-\frac{1}{3}\right)
+  + \dots + \ln\left(1-\frac{1}{8}\right), \text{ where } n \in \mathbb{Z}^+.
+\]
+\begin{enumerate}
+  \item Show that $\displaystyle\sum_{n=2}^{8}\ln\left(1-\frac{1}{n}\right) = -\ln a$, where $a$ is a
+        constant to be determined, $a \in \mathbb{Z}^+$. \mk{5}
+  \wk{5}
+  \item Hence, write down the value of $\displaystyle\sum_{n=2}^{2026}\ln\left(1-\frac{1}{n}\right)$. \mk{1}
+  \wk{1}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\begin{question}{6}
+\maxmark{5}
+A committee of $3$ teachers and $2$ students is to be selected from $5$ teachers and $4$ students.
+
+Find the number of possible committees that can be formed, if $2$ particular students cannot be on the
+committee together.
+\wk{5}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\newpage
+\begin{question}{7}
+\maxmark{7}
+Prove by mathematical induction that $n^3 + 5n$ is a multiple of $6$ for $n \in \mathbb{Z}^+$.
+\wk{1}
+\end{question}
+
+% ---------------------------------------------------------------- Q8
+\newpage
+\begin{question}{8}
+\maxmark{7}
+A curve $C$ is given by $2y + 3xy^2 - 2x^2 + 4 = 0$, for $x \ge \sqrt{2}$.
+\begin{enumerate}
+  \item Find $\dfrac{\dd y}{\dd x}$ in terms of $x$ and $y$. \mk{4}
+  \wk{1}
+\end{enumerate}
+The point $\mathrm{P}(2, -1)$ lies on $C$. A particle travels along $C$ such that, at P, the
+instantaneous rate of change of the $y$-coordinate with respect to time is $-6$ units per second.
+\begin{enumerate}[resume]
+  \item Find the rate of change of the $x$-coordinate with respect to time at P. \mk{3}
+  \wk{1}
+\end{enumerate}
+\end{question}
+
+% ================================================================ SECTION B
+% ---------------------------------------------------------------- Q10
+\newpage
+\begin{question*}{10}{Section B}
+\maxmark{15}
+A trapezoid ABCD is inscribed in a semicircle centred at O, of radius $2$\,cm.
+
+The longer parallel side [AD] is along the diameter of the semicircle.
+
+The trapezoid is defined by the angle, $\theta$, when the radius is rotated anticlockwise
+(counterclockwise) from the positive $x$-axis where $0 < \theta < \dfrac{\pi}{2}$.
+
+This is shown in the following diagram.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (-4,0) -- (4,0) node[right] {$x$};
+  \draw[thick] (2.2,0) arc[start angle=0, end angle=180, radius=2.2];
+  \draw[thick] (-2.2,0) -- (130:2.2) -- (50:2.2) -- (2.2,0) -- cycle;
+  \draw[dashed] (130:2.2) -- (0,0) -- (50:2.2);
+  \draw (0.9,0) arc[start angle=0, end angle=50, radius=0.9];
+  \node at (25:1.15) {$\theta$};
+  \fill (0,0) circle (2pt);
+  \node[below] at (0.1,0) {O};
+  \node[below] at (1.2,0) {$2$\,cm};
+  \node[above left] at (-2.2,0) {A};
+  \node[above left] at (130:2.2) {B};
+  \node[above right] at (50:2.2) {C};
+  \node[above right] at (2.2,0) {D};
+\end{tikzpicture}
+\end{center}
+
+The area of the trapezoid can be considered as the sum of the area of three triangles.
+\begin{enumerate}
+  \item Find the area of the trapezoid when $\theta = \dfrac{\pi}{6}$. \mk{4}
+  \wk{4}
+  \item Find an expression for the area of the trapezoid $A(\theta)$, in terms of $\theta$. Give your
+        answer in the form $a\sin\theta + b\sin 2\theta$, where $a, b \in \mathbb{Z}^+$. \mk{3}
+  \wk{3}
+\end{enumerate}
+
+\cont{10}
+\begin{enumerate}[start=3]
+  \item
+  \begin{enumerate}
+    \item Find $A'(\theta)$.
+    \wk{1.2}
+    \item Hence, find the maximum possible area of the trapezoid. \mk{6}
+    \wk{5}
+  \end{enumerate}
+\end{enumerate}
+Consider the case when $\theta$ approaches $\dfrac{\pi}{2}$.
+\begin{enumerate}[start=4]
+  \item
+  \begin{enumerate}
+    \item Describe the effect on the shape of ABCD.
+    \wk{1}
+    \item The area of ABCD approaches the value $k$. Find the value of $k$. \mk{2}
+    \wk{1}
+  \end{enumerate}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q12
+\newpage
+\begin{question}{12}
+\maxmark{22}
+Consider the quadratic polynomial $Q(z) = z^2 - 2\sqrt{3}z + 4$, where $z \in \mathbb{C}$.
+\begin{enumerate}
+  \item Find the roots of $Q(z) = 0$,
+  \begin{enumerate}
+    \item in Cartesian form;
+    \wk{2}
+    \item in modulus-argument form. \mk{6}
+    \wk{2.5}
+  \end{enumerate}
+\end{enumerate}
+Now consider the polynomial $P(z) = z^6 + 64$, where $z \in \mathbb{C}$.
+\begin{enumerate}[resume]
+  \item Solve $P(z) = 0$. Give your answers in modulus-argument form. \mk{5}
+  \wk{5}
+\end{enumerate}
+
+\cont{12}
+\begin{enumerate}[start=3]
+  \item Plot the roots of the equation $P(z) = 0$ on an Argand diagram. Clearly label each root
+        $z_1, z_2, \dots, z_6$, where $z_2$ is the root located on the positive imaginary axis. \mk{2}
+  \wk{3}
+  \item Verify that $z^2 + 4$ is a factor of $P(z)$. \mk{2}
+  \wk{1.6}
+\end{enumerate}
+
+\cont{12}
+The polynomial $P(z)$ can be written as the product of three quadratic factors with real coefficients.
+\begin{enumerate}[start=5]
+  \item Find the other two quadratic factors of $P(z)$. \mk{4}
+  \wk{4}
+\end{enumerate}
+Line segments are drawn from $z_2$ to each of the other roots.
+\begin{enumerate}[start=6]
+  \item Find the sum of the lengths of these line segments. \mk{3}
+  \wk{3.5}
+\end{enumerate}
+\end{question}
+
+\end{document}

@@ -1,0 +1,339 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{4pt} % keep inline fractions off the line above
+
+% ---- test format -------------------------------------------------------
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=1.75em}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=2.25em}
+\setlist[enumerate,3]{label=(\roman*),leftmargin=2.25em}
+% [n marks] pushed to the right margin (onto its own line if needed)
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip2em\hbox{}\nobreak\hfil
+  [#1~mark\ifnum#1=1\else s\fi]\parfillskip=0pt\finalhyphendemerits=0\par}}
+% \begin{question}{n} ... \end{question}  : question n (pages are broken by hand with \newpage)
+\newenvironment{question}[1]{\begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \begin{question*}{n}{Section X} : same, with a section heading above the question
+\newenvironment{question*}[2]{\begin{center}\large\bfseries #2\end{center}\vspace{0.3em}
+  \begin{enumerate}[start=#1]\item}{\end{enumerate}}
+% \cont{n} : carry on with question n at the top of a new page
+\newcommand{\cont}[1]{\newpage\textbf{(Question #1 continued)}\par\vspace{0.6em}}
+% \wk{w} : blank working space; spaces on a page share the free height in proportion to w
+\newcommand{\wk}[1]{\par\vspace{\stretch{#1}}}
+\newcommand{\nts}{\hfill\textbf{diagram not to scale}\par}
+\newcommand{\infoline}[1]{#1\hfill\rule{3in}{0.4pt}\par\vspace{0.6em}}
+\newcommand{\maxmark}[1]{[Maximum mark: #1]\par\vspace{0.6em}}
+\newcommand{\dd}{\mathrm{d}}
+% ------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries IB Mathematics: Analysis and Approaches HL\\[2pt]
+Paper 1 --- May 2026 (TZ3)\par}
+\vspace{0.4em}
+{\large About 100 minutes \quad$\cdot$\quad Calculator not permitted\par}
+\end{center}
+\vspace{1em}
+
+\infoline{Last Name:}
+\infoline{First Name:}
+\vspace{1em}
+
+Instructions:
+\begin{enumerate}[itemsep=0.15em]
+  \item Do not open this examination paper until instructed to do so.
+  \item You are not permitted access to any calculator for this paper.
+  \item Section A (Questions 1, 2, 3, 4, 6, 7, 8 and 9): answer all questions.
+  \item Section B (Questions 10, 11 and 12): answer all questions.
+  \item Unless otherwise stated in the question, all numerical answers should be given exactly
+        or correct to three significant figures.
+  \item A clean copy of the mathematics: analysis and approaches HL formula booklet is required for this paper.
+  \item Full marks are not necessarily awarded for a correct answer with no working.
+        Answers must be supported by working and/or explanations.
+\end{enumerate}
+\vspace{1em}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|c|}
+\hline
+Question & Marks Received & Marks Possible \\ \hline
+1 & & 6 \\ \hline
+2 & & 7 \\ \hline
+3 & & 6 \\ \hline
+4 & & 5 \\ \hline
+6 & & 6 \\ \hline
+7 & & 6 \\ \hline
+8 & & 6 \\ \hline
+9 & & 8 \\ \hline
+10 & & 10 \\ \hline
+11 & & 20 \\ \hline
+12 & & 12 \\ \hline
+Total & & 92 \\ \hline
+\end{tabular}
+\end{center}
+
+\vfill
+{\footnotesize Adapted from the full 2-hour, 110-mark paper. Omitted (integration and later topics):
+Question 5, Question 10(c) and Question 12(c), (e). Original question numbers and part letters are kept so that they match the markscheme.\par
+\vspace{0.4em}
+Source: IB Mathematics: analysis and approaches HL Paper 1, May 2026, Time Zone 3
+(2226--5025). \copyright\ International Baccalaureate Organization 2026.\par}
+
+% ================================================================ SECTION A
+% ---------------------------------------------------------------- Q1
+\newpage
+\begin{question*}{1}{Section A}
+\maxmark{6}
+A school has $600$ students across four grade levels as shown in the following table.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Grade} & \textbf{Number of students} \\ \hline
+$9$ & $114$ \\ \hline
+$10$ & $179$ \\ \hline
+$11$ & $137$ \\ \hline
+$12$ & $170$ \\ \hline
+\end{tabular}
+\end{center}
+
+A group of $60$ students was surveyed using a stratified sampling technique, such that each grade in the
+sample was proportional to the population. Each student was asked how much allowance, in Singapore
+dollars (\$), they received per week.
+\begin{enumerate}
+  \item Find the number of Grade $12$ students in the sample. \mk{2}
+  \wk{2}
+\end{enumerate}
+The results of the survey are summarized in the following box and whisker diagram.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,-0.45) -- (0,0.45) (8.2,-0.45) -- (8.2,0.45);
+  \draw (0,0) -- (3.8,0) (6.2,0) -- (8.2,0);
+  \draw[thick] (3.8,-0.45) rectangle (6.2,0.45);
+  \draw (5.2,-0.45) -- (5.2,0.45);
+  \node[below] at (0,-0.5) {$28$}; \node[below] at (3.8,-0.5) {$66$};
+  \node[below] at (5.2,-0.5) {$80$}; \node[below] at (6.2,-0.5) {$a\vphantom{0}$};
+  \node[below] at (8.2,-0.5) {$110$};
+  \node at (4.1,-1.5) {Survey of allowances from $60$ students};
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[resume]
+  \item State the median. \mk{1}
+  \wk{1}
+\end{enumerate}
+The interquartile range is $\$24$.
+\begin{enumerate}[resume]
+  \item Write down the value of $a$. \mk{1}
+  \wk{1}
+\end{enumerate}
+An outlier is a value that is less than $Q_1 - 1.5 \times \mathrm{IQR}$ or greater than
+$Q_3 + 1.5 \times \mathrm{IQR}$.
+\begin{enumerate}[resume]
+  \item Determine the smallest possible allowance, from the sample, that is not an outlier. \mk{2}
+  \wk{2}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q2
+\newpage
+\begin{question}{2}
+\maxmark{7}
+The following diagram shows triangle ABC. It is known that $\mathrm{AB} = 5$\,cm, $\mathrm{BC} = 6$\,cm,
+and $\cos\mathrm{A\hat{B}C} = \dfrac{1}{5}$ where $\mathrm{A\hat{B}C}$ is acute.
+
+\nts
+
+\begin{center}
+\begin{tikzpicture}[thick]
+  \coordinate (A) at (0,0); \coordinate (B) at (1.4,2.65); \coordinate (C) at (3.75,0);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[left] at (A) {A}; \node[above] at (B) {B}; \node[right] at (C) {C};
+  \node[above left] at ($(A)!0.45!(B)$) {$5$};
+  \node[above right] at ($(B)!0.5!(C)$) {$6$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item Find AC. \mk{3}
+  \wk{3}
+  \item
+  \begin{enumerate}
+    \item Show that $\sin\mathrm{A\hat{B}C} = \dfrac{2\sqrt{6}}{5}$.
+    \wk{2.2}
+    \item Hence, find the area of triangle ABC. \mk{4}
+    \wk{2}
+  \end{enumerate}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q3
+\newpage
+\begin{question}{3}
+\maxmark{6}
+In this question, $p$ and $r$ are positive integers greater than $1$.
+\begin{enumerate}
+  \item Given that $\log_3 p = 3 + \log_3 r$, show that $p = 27r$. \mk{2}
+  \wk{2}
+  \item Hence, find the value of $r$ and the value of $p$ that satisfy these simultaneous equations:
+  \begin{align*}
+    \log_3 p &= 3 + \log_3 r\\
+    \log_r p &= 4
+  \end{align*}
+  \mk{4}
+  \wk{3.5}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q4
+\begin{question}{4}
+\maxmark{5}
+Find the exact value of $\sec 75^\circ$. Express your answer in the form $\sqrt{m} + \sqrt{n}$, where
+$m, n \in \mathbb{Z}^+$.
+\wk{5.5}
+\end{question}
+
+% ---------------------------------------------------------------- Q6
+\newpage
+\begin{question}{6}
+\maxmark{6}
+The function $f$ is defined by $f(x) = 4 - \dfrac{7}{3x+2}$, where $x \in \mathbb{R}$, $x \ne -\dfrac{2}{3}$.
+\begin{enumerate}
+  \item Find an expression for $f^{-1}(x)$. \mk{3}
+  \wk{3}
+\end{enumerate}
+The function $g$ is defined such that $(f \circ g)\left(\dfrac{x}{3}\right) = x$.
+\begin{enumerate}[resume]
+  \item Using your answer to part (a) or otherwise, find an expression for $g(x)$. \mk{3}
+  \wk{2.5}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q7
+\begin{question}{7}
+\maxmark{6}
+Consider an infinite convergent geometric sequence, with first three terms $u_1$, $u_2$, $u_3$.
+
+The sum of the first $k$ terms of this sequence is equal to half of the sum of the infinite geometric
+sequence.
+
+It is given that $u_{k+1} = \dfrac{1}{16}$.
+\begin{enumerate}
+  \item Show that $u_1 = \dfrac{1}{8}$. \mk{4}
+  \wk{3.8}
+  \item Find $u_{2k+1}$. \mk{2}
+  \wk{2}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q8
+\newpage
+\begin{question}{8}
+\maxmark{6}
+Consider the complex number
+\[ z = 3 + k\mathrm{i}, \]
+where $k \in \mathbb{R}$, $k < 0$, and $-\pi < \arg(z) \le \pi$.
+
+Given that $z^5$ is a real number, find the values of $k$ in the form $a\tan b\pi$, where
+$a, b \in \mathbb{R}$, $b < 0$.
+\wk{1}
+\end{question}
+
+% ---------------------------------------------------------------- Q9
+\newpage
+\begin{question}{9}
+\maxmark{8}
+Prove by mathematical induction that
+$\dfrac{1}{n+1} + \dfrac{1}{n+2} + \dfrac{1}{n+3} + \cdots + \dfrac{1}{2n} \ge \dfrac{7}{12}$, for
+$n \in \mathbb{Z}^+$, $n \ge 2$.
+\wk{1}
+\end{question}
+
+% ================================================================ SECTION B
+% ---------------------------------------------------------------- Q10 (part (c) omitted)
+\newpage
+\begin{question*}{10}{Section B}
+\maxmark{10}
+The functions $f$ and $g$ are defined for $0 \le x \le \pi$ by
+\begin{align*}
+  f(x) &= \sin 2x\\
+  g(x) &= 1 - \cos 2x.
+\end{align*}
+\begin{enumerate}
+  \item Solve the equation $f(x) = g(x)$ for $0 \le x \le \pi$. \mk{6}
+  \wk{1}
+  \item Sketch the graphs of $y = f(x)$ and $y = g(x)$ on the same set of axes, clearly labelling the
+        points of intersection with their coordinates. \mk{4}
+  \wk{1}
+\end{enumerate}
+\end{question*}
+
+% ---------------------------------------------------------------- Q11
+\newpage
+\begin{question}{11}
+\maxmark{20}
+The equation of the plane $\Pi$ has the form $2x + y + az = b$, where $a$ and $b$ are real constants.
+
+The line $L_1$ is parallel to $\Pi$ but does not lie on $\Pi$.
+
+$L_1$ passes through the point $\mathrm{A}(7, -1, 1)$ and has direction vector
+$\begin{pmatrix} 0 \\ 2 \\ 1 \end{pmatrix}$.
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Show that $a = -2$.
+    \wk{2}
+    \item Deduce the range of possible values of $b$. \mk{4}
+    \wk{2}
+  \end{enumerate}
+\end{enumerate}
+It is then given that $b = 2$.
+
+The line $L_2$ passes through the point A and has direction vector
+$\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}$.
+
+$L_2$ intersects $\Pi$ at the point N.
+\begin{enumerate}[resume]
+  \item Find the coordinates of N. \mk{5}
+  \wk{4.5}
+\end{enumerate}
+
+\cont{11}
+The acute angle between $L_2$ and $\Pi$ is $\alpha$.
+\begin{enumerate}[start=3]
+  \item Find the exact value of $\sin\alpha$. \mk{4}
+  \wk{3.5}
+  \item Given that $\mathrm{AN} = \dfrac{9\sqrt{3}}{5}$, find the distance between $L_1$ and $\Pi$. \mk{2}
+  \wk{2}
+  \item Find the vector equation of the line formed when $L_1$ is reflected in $\Pi$. \mk{5}
+  \wk{5}
+\end{enumerate}
+\end{question}
+
+% ---------------------------------------------------------------- Q12 (parts (c) and (e) omitted)
+\newpage
+\begin{question}{12}
+\maxmark{12}
+Consider $y = \tan\left(1 - \mathrm{e}^{3x}\right)$.
+\begin{enumerate}
+  \item Show that $\dfrac{\dd y}{\dd x} = -3\mathrm{e}^{3x}\left(1 + y^2\right)$. \mk{4}
+  \wk{3}
+  \item Show that $\dfrac{\dd^2 y}{\dd x^2} = -9$, when $x = 0$. \mk{5}
+  \wk{4.5}
+  \item[(d)] Hence, or otherwise, find
+        $\displaystyle\lim_{x \to 0}\frac{\tan\left(1 - \mathrm{e}^{3x}\right)}{x}$. \mk{3}
+  \wk{3}
+\end{enumerate}
+\end{question}
+
+\end{document}

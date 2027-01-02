@@ -1,0 +1,363 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,enumitem,needspace}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[enumerate,1]{label=(\alph*),leftmargin=2.1em,itemsep=3pt,topsep=3pt}
+\newcommand{\mk}[1]{{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil[#1]\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcounter{q}
+\newcommand{\Q}[2]{\par\needspace{7\baselineskip}\vspace{11pt}\refstepcounter{q}\textbf{\theq.}~\textbf{#1}\hfill{\small\itshape #2}\par\nopagebreak}
+\newcounter{s}
+\newcommand{\Sol}{\par\needspace{4\baselineskip}\vspace{9pt}\refstepcounter{s}\textbf{\thes.}~}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zp}{\mathbb{Z}^+}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\begin{document}
+\setlength{\lineskiplimit}{2pt}\setlength{\lineskip}{3pt}
+\begin{center}
+{\LARGE\bfseries Theorem Practice: Harder Questions}\\[4pt]
+{\large Squeeze Theorem, IVT, Rolle's Theorem, MVT}\\[4pt]
+No calculator. Marks are in brackets. Worked solutions start on page~\pageref{sols}.
+\end{center}
+
+$\star$ = school-test level \quad $\star\star$ = hard test question \quad $\star\star\star$ = harder than you should expect
+
+\textbf{Short on time?} Do 1, 4, 5, 10, 13, 15, 17, 18, 20, 23, 26.
+
+\needspace{13\baselineskip}
+\section*{A. Squeeze Theorem}
+
+\Q{$\star$}{UC Davis (Kouba), Squeeze Principle 7}
+Find $\displaystyle\lim_{x\to-\infty}\frac{x^2(\sin x+\cos^3x)}{(x^2+1)(x-3)}$, justifying each inequality you use. \mk{5}
+
+\Q{$\star\star$}{Written for this set}
+A function $f$ satisfies $|f(x)-3x-2|\le x^2$ for all $x\in\R$.
+\begin{enumerate}
+\item Find $f(0)$. \mk{1}
+\item Prove that $f$ is differentiable at $x=0$, and find $f'(0)$. \mk{5}
+\item Must $f$ be continuous at $x=1$? Prove it or give a counterexample. \mk{3}
+\end{enumerate}
+
+\Q{$\star\star$}{Classic, extended}
+You may use $\displaystyle\lim_{n\to\infty}c^{1/n}=1$ for any constant $c>0$.
+\begin{enumerate}
+\item Find $\displaystyle\lim_{n\to\infty}\left(2^n+3^n+5^n\right)^{1/n}$. \mk{4}
+\item For $x\ge0$, let $f(x)=\displaystyle\lim_{n\to\infty}\left(1+x^n\right)^{1/n}$. Find $f(x)$, sketch its graph, and state where $f$ is not differentiable. \mk{6}
+\end{enumerate}
+
+\Q{$\star\star$}{Classic}
+$\fl{t}$ is the greatest integer less than or equal to $t$. Find
+\[\lim_{x\to0}\;x\left(\fl{\frac1x}+\fl{\frac2x}+\cdots+\fl{\frac{10}x}\right).\] \mk{7}
+
+\Q{$\star\star$}{Classic (a); variation (b)}
+Find each limit.
+\begin{enumerate}
+\item $\displaystyle\lim_{n\to\infty}\left(\frac1{\sqrt{n^2+1}}+\frac1{\sqrt{n^2+2}}+\cdots+\frac1{\sqrt{n^2+n}}\right)$ \mk{5}
+\item $\displaystyle\lim_{n\to\infty}\left(\frac1{n^2+1}+\frac2{n^2+2}+\cdots+\frac n{n^2+n}\right)$ \mk{5}
+\end{enumerate}
+
+\Q{$\star\star$}{Classic; uses the identity from your 2019--20 test}
+Use $\sin\alpha-\sin\beta=2\sin\dfrac{\alpha-\beta}2\cos\dfrac{\alpha+\beta}2$ and $|\sin\theta|\le|\theta|$ to find $\displaystyle\lim_{x\to\infty}\left(\sin\sqrt{x+1}-\sin\sqrt x\right)$. \mk{6}
+
+\Q{$\star\star$}{CUHK MATH2050, Solution 4}
+\begin{enumerate}
+\item Show that $\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}=0$. \mk{4}
+\item Given that $\displaystyle\lim_{n\to\infty}n^{1/n}=1$, find $\displaystyle\lim_{n\to\infty}(n!)^{1/n^2}$. \mk{4}
+\end{enumerate}
+
+\Q{$\star\star\star$}{Classic; induction and squeeze}
+Let $P_n=\dfrac{1\cdot3\cdot5\cdots(2n-1)}{2\cdot4\cdot6\cdots(2n)}$ for $n\in\Zp$.
+\begin{enumerate}
+\item Use mathematical induction to prove that $P_n\le\dfrac1{\sqrt{2n+1}}$. \mk{7}
+\item Hence find $\displaystyle\lim_{n\to\infty}P_n$. \mk{2}
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\section*{B. Intermediate Value Theorem}
+
+\Q{$\star$}{(a) UC Davis (Kouba), IVT 16; (b) extension}
+\begin{enumerate}
+\item $f$ is continuous on $[0,2]$ with $f(0)>0$ and $f(2)<4$. Prove that $f(c)=c^2$ for some $c\in(0,2)$. \mk{4}
+\item $g$ is continuous on $[0,1]$ and $0\le g(x)\le1$ for all $x\in[0,1]$. Prove that for every $n\in\Zp$ there is a $c\in[0,1]$ with $g(c)=c^n$. Take care with the endpoints. \mk{5}
+\end{enumerate}
+
+\Q{$\star\star$}{Classic}
+Let $A$, $B$, $C$ be positive constants. Prove that the equation
+\[\frac A{x-1}+\frac B{x-2}+\frac C{x-3}=0\]
+has exactly two real solutions, and state an interval containing each. \mk{7}
+
+\Q{$\star\star$}{Classic, generalized}
+Prove that for every real number $m$, the equation $x\sin x=m$ has infinitely many solutions. \mk{7}
+
+\Q{$\star\star$}{Classic}
+$f$ is continuous on $[0,2]$. Prove that there is a $c\in[0,2]$ such that
+\[f(c)=\frac{f(0)+2f(1)+3f(2)}6.\] \mk{6}
+
+\Q{$\star\star$}{Written for this set, in the style of your 2021--22 Q8}
+$f$ is continuous on $\left[0,\frac\pi2\right]$.
+\begin{enumerate}
+\item Prove that there exists $n\in\Zp$ such that $f(x)+n\cos x=n\sin x$ has a solution in $\left(0,\frac\pi2\right)$. \mk{7}
+\item Give an example of $f$ for which there is no solution when $n=1$. Justify your answer. \mk{3}
+\end{enumerate}
+
+\Q{$\star\star\star$}{Classic, extended; links IVT and limits}
+\begin{enumerate}
+\item Prove that for each $n\in\Zp$, the equation $x^n+x=1$ has exactly one solution $a_n$ in $(0,1)$. \mk{5}
+\item Let $0<r<1$ be fixed. Prove that $a_n>r$ for all sufficiently large $n$. \mk{4}
+\item Hence find $\displaystyle\lim_{n\to\infty}a_n$. \mk{2}
+\end{enumerate}
+
+\Q{$\star\star\star$}{Universal chord theorem; the next step up from your 2019--20 Q6}
+\begin{enumerate}
+\item $f$ is continuous on $[0,1]$ and $f(0)=f(1)$. Prove that $f(c)=f\!\left(c+\frac13\right)$ for some $c\in\left[0,\frac23\right]$. \mk{8}
+\item A runner covers $6$~km in $30$ minutes, not necessarily at a constant speed. Prove that there is some $5$-minute period in which they cover exactly $1$~km. \mk{5}
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\section*{C. Rolle's Theorem}
+
+\Q{$\star$}{Adapted from IB Math HL Paper 3 Calculus, May 2014 Q4(b)}
+Let $f(x)=e^{-x^2}\left(-x^3+2x^2+x\right)$.
+\begin{enumerate}
+\item Use Rolle's theorem to prove that $2x^4-4x^3-5x^2+4x+1=0$ has a root in $(-1,1)$. \mk{5}
+\item Prove that this equation has at least two roots in $(-1,1)$. \mk{3}
+\end{enumerate}
+
+\Q{$\star\star$}{Classic}
+Prove that the equation $2^x=x^2+1$ has exactly three real solutions. \mk{9}
+
+\Q{$\star\star$}{Classic}
+The constants $a$, $b$, $c$ satisfy $\dfrac a3+\dfrac b2+c=0$. Prove that $ax^2+bx+c=0$ has at least one root in $(0,1)$. \mk{5}
+
+\Q{$\star\star\star$}{Classic; you have to invent the function}
+$f$ is continuous on $[0,1]$ and differentiable on $(0,1)$.
+\begin{enumerate}
+\item If $f(1)=0$, prove that $f'(c)=-\dfrac{f(c)}c$ for some $c\in(0,1)$. \mk{5}
+\item If $f(0)=f(1)=0$, prove that $f'(c)=f(c)$ for some $c\in(0,1)$. \mk{5}
+\end{enumerate}
+
+\needspace{13\baselineskip}
+\section*{D. Mean Value Theorem}
+
+\Q{$\star$}{Classic; same type as your 2016--17 Q5}
+\begin{enumerate}
+\item Use the mean value theorem to prove that, for $0<a<b$,
+\[\frac{b-a}{1+b^2}<\arctan b-\arctan a<\frac{b-a}{1+a^2}.\] \mk{6}
+\item Hence show that $\dfrac\pi4+\dfrac3{25}<\arctan\dfrac43<\dfrac\pi4+\dfrac16$. \mk{3}
+\end{enumerate}
+
+\Q{$\star\star$}{IB Math HL Paper 3 Calculus, May 2015 Q5(b)}
+\begin{enumerate}
+\item $f$ is continuous on $[a,b]$, differentiable on $(a,b)$, and $f'(x)=0$ for all $x\in(a,b)$. Show that $f$ is constant on $[a,b]$. \mk{4}
+\item Hence prove that $2\arccos x+\arccos(1-2x^2)=\pi$ for $x\in[0,1]$. \mk{5}
+\end{enumerate}
+
+\Q{$\star\star$}{Written for this set; MVT and squeeze together}
+\begin{enumerate}
+\item Use the mean value theorem to prove that, for $x>0$,
+\[\frac1{3(x+1)^{2/3}}<\sqrt[3]{x+1}-\sqrt[3]x<\frac1{3x^{2/3}}.\] \mk{6}
+\item Hence find $\displaystyle\lim_{x\to\infty}x^{2/3}\left(\sqrt[3]{x+1}-\sqrt[3]x\right)$. \mk{4}
+\end{enumerate}
+
+\Q{$\star\star$}{Written for this set, in the style of your 2018--19 Q4}
+A function $f$ satisfies $f(0)=0$ and $f'(x)=\dfrac1{1+(f(x))^2}$ for all $x\in\R$.
+\begin{enumerate}
+\item Prove that $0<f(x)<x$ for all $x>0$. \mk{5}
+\item Hence prove that $f(x)>\dfrac x{1+x^2}$ for all $x>0$. \mk{4}
+\end{enumerate}
+
+\Q{$\star\star$}{Classic}
+\begin{enumerate}
+\item Use the mean value theorem to prove that $e^x>1+x$ for all $x\ne0$. Treat $x>0$ and $x<0$ separately. \mk{6}
+\item By choosing a suitable value of $x$, prove that $e^\pi>\pi^e$. \mk{4}
+\end{enumerate}
+
+\Q{$\star\star$}{UConn Math 2141, MVT practice, Problem 4}
+$f$ is continuous on $[a,b]$ and $f''(x)$ exists for all $x\in(a,b)$. The line segment joining $(a,f(a))$ and $(b,f(b))$ meets the graph of $f$ at $(c,f(c))$, where $a<c<b$. Prove that $f''(d)=0$ for some $d\in(a,b)$. \mk{7}
+
+\Q{$\star\star\star$}{Classic; IVT and MVT together}
+$f$ is continuous on $[0,1]$ and differentiable on $(0,1)$, with $f(0)=0$ and $f(1)=1$.
+\begin{enumerate}
+\item Prove that $f(a)=1-a$ for some $a\in(0,1)$. \mk{4}
+\item Hence prove that there are two \emph{different} numbers $p,q\in(0,1)$ with $f'(p)\,f'(q)=1$. \mk{6}
+\end{enumerate}
+
+\Q{$\star\star\star$}{Classic}
+$f$ is continuous for $x\ge0$ and differentiable for $x>0$, with $f(0)=0$. Its derivative $f'$ is strictly increasing. Prove that $g(x)=\dfrac{f(x)}x$ is strictly increasing for $x>0$. \mk{7}
+
+\newpage
+\begin{center}{\LARGE\bfseries Worked Solutions}\label{sols}\end{center}
+
+\textbf{Where proofs usually lose marks:} not saying the function is continuous (or differentiable), not naming the theorem, not stating the interval, and not treating the case where an endpoint value is exactly $0$.
+
+\needspace{13\baselineskip}
+\section*{A. Squeeze Theorem}
+
+\Sol $|\sin x+\cos^3x|\le1+1=2$, and $0\le\dfrac{x^2}{x^2+1}<1$. So for $x<0$,
+\[0\le\left|\frac{x^2(\sin x+\cos^3x)}{(x^2+1)(x-3)}\right|\le\frac2{|x-3|}\to0\quad\text{as }x\to-\infty.\]
+By the squeeze theorem the limit is $\mathbf0$. (Absolute values avoid having to flip inequalities when dividing by the negative number $x-3$.)
+
+\Sol (a) Put $x=0$: $|f(0)-2|\le0$, so $f(0)=2$.
+
+(b) For $x\neq0$,
+\[\left|\frac{f(x)-f(0)}x-3\right|=\frac{|f(x)-2-3x|}{|x|}\le\frac{x^2}{|x|}=|x|.\]
+So $3-|x|\le\dfrac{f(x)-f(0)}x\le3+|x|$. Both ends tend to $3$ as $x\to0$, so by the squeeze theorem $f'(0)$ exists and $f'(0)=\mathbf3$.
+
+(c) No. Let $f(x)=3x+2$ for $x<1$ and $f(x)=3x+3$ for $x\ge1$. Then $|f(x)-3x-2|$ is $0$ for $x<1$, and is $1\le x^2$ for $x\ge1$, so the condition holds. But $f$ jumps from $5$ to $6$ at $x=1$.
+
+\Sol (a) The largest term dominates: $5^n\le2^n+3^n+5^n\le3\cdot5^n$. Taking $n$th roots,
+$5\le(2^n+3^n+5^n)^{1/n}\le3^{1/n}\cdot5\to5$. The limit is $\mathbf5$.
+
+(b) Let $M=\max(1,x)$. Then $M^n\le1+x^n\le2M^n$, so $M\le(1+x^n)^{1/n}\le2^{1/n}M\to M$. By the squeeze theorem $f(x)=\max(1,x)$: that is, $f(x)=1$ for $0\le x\le1$ and $f(x)=x$ for $x>1$. The graph is horizontal and then follows $y=x$. It has a corner, so $f$ is not differentiable, at $x=1$ (left slope $0$, right slope $1$).
+
+\Sol For any real $t$, $t-1<\fl t\le t$. Put $t=\frac kx$ and add for $k=1,\dots,10$. Since $1+2+\cdots+10=55$, the bracket $S$ satisfies
+\[\frac{55}x-10<S\le\frac{55}x.\]
+If $x>0$: $55-10x<xS\le55$. If $x<0$, multiplying by $x$ reverses the signs: $55\le xS<55-10x$. In both cases the bounds tend to $55$, so both one-sided limits are $55$ and the limit is $\mathbf{55}$.
+
+\Sol (a) There are $n$ terms. The smallest is $\frac1{\sqrt{n^2+n}}$ and the largest is $\frac1{\sqrt{n^2+1}}$, so
+\[\frac n{\sqrt{n^2+n}}\le\text{sum}\le\frac n{\sqrt{n^2+1}}.\]
+These equal $\frac1{\sqrt{1+1/n}}$ and $\frac1{\sqrt{1+1/n^2}}$, which both tend to $1$. The limit is $\mathbf1$.
+
+(b) For $1\le k\le n$, $\dfrac k{n^2+n}\le\dfrac k{n^2+k}\le\dfrac k{n^2+1}$. Adding, with $1+2+\cdots+n=\frac{n(n+1)}2$,
+\[\frac12=\frac{n(n+1)}{2(n^2+n)}\le\text{sum}\le\frac{n(n+1)}{2(n^2+1)}\to\frac12.\]
+The limit is $\mathbf{\frac12}$. (Note that every individual term tends to $0$, but the sum does not.)
+
+\Sol Since $\sqrt{x+1}-\sqrt x=\dfrac1{\sqrt{x+1}+\sqrt x}$ and $|\cos|\le1$,
+\[0\le\left|\sin\sqrt{x+1}-\sin\sqrt x\right|\le2\left|\sin\frac{\sqrt{x+1}-\sqrt x}2\right|\le\sqrt{x+1}-\sqrt x=\frac1{\sqrt{x+1}+\sqrt x}\to0.\]
+By the squeeze theorem the limit is $\mathbf0$.
+
+\Sol (a) $\dfrac{n!}{n^n}=\dfrac1n\cdot\dfrac2n\cdots\dfrac nn$. Every factor is at most $1$, so $0<\dfrac{n!}{n^n}\le\dfrac1n\to0$. By the squeeze theorem the limit is $0$.
+
+(b) $1\le n!\le n^n$. Raising to the power $\frac1{n^2}$ gives $1\le(n!)^{1/n^2}\le(n^n)^{1/n^2}=n^{1/n}\to1$. The limit is $\mathbf1$.
+
+\Sol (a) \emph{$n=1$:} $P_1=\frac12\le\frac1{\sqrt3}$, since $\sqrt3\le2$.
+
+\emph{Assume} $P_k\le\dfrac1{\sqrt{2k+1}}$ for some $k\in\Zp$. Then
+\[P_{k+1}=P_k\cdot\frac{2k+1}{2k+2}\le\frac1{\sqrt{2k+1}}\cdot\frac{2k+1}{2k+2}=\frac{\sqrt{2k+1}}{2k+2}.\]
+We need this to be at most $\dfrac1{\sqrt{2k+3}}$, which is equivalent to $\sqrt{(2k+1)(2k+3)}\le2k+2$. Squaring (both sides are positive) gives $4k^2+8k+3\le4k^2+8k+4$, which is true. So the result holds for $k+1$ whenever it holds for $k$. As it holds for $n=1$, it holds for all $n\in\Zp$ by induction.
+
+(b) $0<P_n\le\dfrac1{\sqrt{2n+1}}\to0$, so $\displaystyle\lim_{n\to\infty}P_n=\mathbf0$ by the squeeze theorem.
+
+\needspace{13\baselineskip}
+\section*{B. Intermediate Value Theorem}
+
+\Sol (a) Let $h(x)=f(x)-x^2$, which is continuous on $[0,2]$. $h(0)=f(0)>0$ and $h(2)=f(2)-4<0$. By the IVT, $h(c)=0$ for some $c\in(0,2)$, so $f(c)=c^2$.
+
+(b) Let $h(x)=g(x)-x^n$, continuous on $[0,1]$. $h(0)=g(0)\ge0$ and $h(1)=g(1)-1\le0$. If $h(0)=0$ take $c=0$; if $h(1)=0$ take $c=1$. Otherwise $h(0)>0>h(1)$ and the IVT gives $c\in(0,1)$ with $h(c)=0$. In every case $g(c)=c^n$.
+
+\Sol The left side is not continuous at $1,2,3$, so clear the denominators first. For $x\ne1,2,3$ the equation is equivalent to $p(x)=0$, where
+\[p(x)=A(x-2)(x-3)+B(x-1)(x-3)+C(x-1)(x-2).\]
+$p$ is a polynomial, so it is continuous. $p(1)=2A>0$, $p(2)=-B<0$, $p(3)=2C>0$. By the IVT, $p$ has a root in $(1,2)$ and another in $(2,3)$. Neither is $1$, $2$ or $3$, so both solve the original equation. $p$ is a quadratic (leading coefficient $A+B+C>0$), so it has at most two roots. Hence there are exactly two solutions, one in $(1,2)$ and one in $(2,3)$.
+
+\Sol Let $g(x)=x\sin x-m$, which is continuous on $\R$. For $k\in\Zp$ let $u_k=2k\pi+\frac\pi2$ and $v_k=2k\pi+\frac{3\pi}2$. Then
+\[g(u_k)=u_k-m\qquad\text{and}\qquad g(v_k)=-v_k-m.\]
+For all large enough $k$ we have $u_k>|m|$ and $v_k>|m|$, so $g(u_k)>0$ and $g(v_k)<0$. By the IVT, $g$ has a zero in $(u_k,v_k)$. These intervals do not overlap for different $k$, so there are infinitely many solutions.
+
+\Sol Let $m$ and $M$ be the smallest and largest of the three numbers $f(0),f(1),f(2)$, and let $K$ be the right-hand side. Replacing each value by $m$, then by $M$,
+\[m=\frac{m+2m+3m}6\le K\le\frac{M+2M+3M}6=M.\]
+If $m=M$, all three values equal $K$ and $c=0$ works. Otherwise $m$ and $M$ are values of $f$ at two different points of $[0,2]$, $f$ is continuous between them, and $K$ lies between $m$ and $M$. By the IVT, $f(c)=K$ for some $c\in[0,2]$.
+
+\Sol (a) Let $g(x)=f(x)+n\cos x-n\sin x$, continuous on $\left[0,\frac\pi2\right]$. Then $g(0)=f(0)+n$ and $g\!\left(\frac\pi2\right)=f\!\left(\frac\pi2\right)-n$. Choose a positive integer $n$ larger than both $|f(0)|$ and $\left|f\!\left(\frac\pi2\right)\right|$. Then $g(0)>0$ and $g\!\left(\frac\pi2\right)<0$, so by the IVT $g(c)=0$ for some $c\in\left(0,\frac\pi2\right)$.
+
+(b) Let $f(x)=5$. With $n=1$ we need $5+\cos x-\sin x=0$. But $\cos x\ge0$ and $\sin x\le1$ on this interval, so the left side is at least $4$. There is no solution.
+
+\Sol (a) Let $g(x)=x^n+x-1$, continuous on $[0,1]$. $g(0)=-1<0$ and $g(1)=1>0$, so by the IVT there is a root in $(0,1)$. Also $g'(x)=nx^{n-1}+1>0$ on $(0,1)$, so $g$ is strictly increasing and the root is unique.
+
+(b) Since $0<r<1$, $r^n\to0$ as $n\to\infty$. As $1-r>0$, we have $r^n<1-r$ for all sufficiently large $n$. For those $n$, $g(r)=r^n+r-1<0=g(a_n)$. Since $g$ is increasing, $r<a_n$.
+
+(c) For every $r<1$, however close to $1$, we have $r<a_n<1$ for all large $n$. So $\displaystyle\lim_{n\to\infty}a_n=\mathbf1$.
+
+\Sol (a) Let $g(x)=f\!\left(x+\frac13\right)-f(x)$, continuous on $\left[0,\frac23\right]$. The trick is to add three values so that they cancel:
+\[g(0)+g\!\left(\tfrac13\right)+g\!\left(\tfrac23\right)=\left[f(\tfrac13)-f(0)\right]+\left[f(\tfrac23)-f(\tfrac13)\right]+\left[f(1)-f(\tfrac23)\right]=f(1)-f(0)=0.\]
+If one of the three is $0$, we have $c$ immediately. Otherwise they cannot all have the same sign, since they add to $0$. So $g$ is positive at one of these points and negative at another, and by the IVT $g(c)=0$ for some $c$ between them. Hence $f\!\left(c+\frac13\right)=f(c)$.
+
+(b) Let $d(t)$ be the distance in km after $t$ minutes, which is continuous. Let $g(t)=d(t+5)-d(t)-1$ for $0\le t\le25$. Then
+\[g(0)+g(5)+g(10)+g(15)+g(20)+g(25)=d(30)-d(0)-6=0.\]
+As in (a), either one of these is $0$ or two have opposite signs. In both cases (using the IVT in the second) $g(c)=0$ for some $c$, so exactly $1$~km is covered between $t=c$ and $t=c+5$.
+
+\needspace{13\baselineskip}
+\section*{C. Rolle's Theorem}
+
+\Sol (a) $f$ is continuous and differentiable on $\R$. $f(-1)=e^{-1}(1+2-1)=\frac2e$ and $f(1)=e^{-1}(-1+2+1)=\frac2e$. By Rolle's theorem $f'(c)=0$ for some $c\in(-1,1)$. By the product rule
+\[f'(x)=e^{-x^2}\left[(-3x^2+4x+1)-2x(-x^3+2x^2+x)\right]=e^{-x^2}\left(2x^4-4x^3-5x^2+4x+1\right).\]
+Since $e^{-c^2}\ne0$, $c$ is a root of the quartic.
+
+(b) Let $p(x)$ be the quartic, which is continuous. $p(-1)=-2$, $p(0)=1$, $p(1)=-2$. By the IVT there is a root in $(-1,0)$ and another in $(0,1)$.
+
+\Sol Let $g(x)=2^x-x^2-1$, which is continuous and differentiable as often as we like.
+
+\emph{At least three.} $g(0)=0$ and $g(1)=0$. Also $g(4)=16-17=-1<0$ and $g(5)=32-26=6>0$, so by the IVT there is a third root in $(4,5)$.
+
+\emph{At most three.} Suppose $g$ had four or more roots. By Rolle's theorem between consecutive roots, $g'$ would have at least three roots, so $g''$ would have at least two, so $g'''$ would have at least one. But $g'''(x)=(\ln2)^3\,2^x>0$ for all $x$, a contradiction. So there are exactly three solutions.
+
+\Sol The condition looks like an antiderivative evaluated at $1$. Let $F(x)=\dfrac a3x^3+\dfrac b2x^2+cx$, a polynomial, so continuous and differentiable everywhere. $F(0)=0$ and $F(1)=\frac a3+\frac b2+c=0$. By Rolle's theorem $F'(t)=0$ for some $t\in(0,1)$, which says $at^2+bt+c=0$.
+
+\Sol (a) Rearranged, we want $cf'(c)+f(c)=0$, which is the derivative of $xf(x)$. Let $F(x)=xf(x)$, continuous on $[0,1]$ and differentiable on $(0,1)$. $F(0)=0$ and $F(1)=f(1)=0$. By Rolle's theorem $F'(c)=f(c)+cf'(c)=0$ for some $c\in(0,1)$. As $c\ne0$, divide by $c$ to get $f'(c)=-\dfrac{f(c)}c$.
+
+(b) Let $F(x)=e^{-x}f(x)$, continuous on $[0,1]$ and differentiable on $(0,1)$, with $F(0)=F(1)=0$. By Rolle's theorem $F'(c)=e^{-c}\left(f'(c)-f(c)\right)=0$ for some $c\in(0,1)$. Since $e^{-c}\neq0$, $f'(c)=f(c)$.
+
+\needspace{13\baselineskip}
+\section*{D. Mean Value Theorem}
+
+\Sol (a) $f(x)=\arctan x$ is continuous on $[a,b]$ and differentiable on $(a,b)$. By the MVT there is a $c\in(a,b)$ with
+\[\frac{\arctan b-\arctan a}{b-a}=\frac1{1+c^2}.\]
+Since $0<a<c<b$, $\dfrac1{1+b^2}<\dfrac1{1+c^2}<\dfrac1{1+a^2}$. Multiply through by $b-a>0$.
+
+(b) Take $a=1$, $b=\frac43$, so $b-a=\frac13$. The lower bound is $\dfrac{1/3}{1+16/9}=\dfrac3{25}$ and the upper bound is $\dfrac{1/3}2=\dfrac16$. Add $\arctan1=\frac\pi4$ throughout.
+
+\Sol (a) Let $x\in(a,b]$. $f$ satisfies the conditions of the MVT on $[a,x]$, so $f(x)-f(a)=f'(c)(x-a)=0$ for some $c\in(a,x)$. So $f(x)=f(a)$ for every $x\in[a,b]$.
+
+(b) Let $f(x)=2\arccos x+\arccos(1-2x^2)$, continuous on $[0,1]$. For $0<x<1$,
+\[f'(x)=-\frac2{\sqrt{1-x^2}}+\frac{4x}{\sqrt{1-(1-2x^2)^2}}.\]
+$1-(1-2x^2)^2=4x^2-4x^4=4x^2(1-x^2)$, and its square root is $2x\sqrt{1-x^2}$ because $x>0$. So
+\[f'(x)=-\frac2{\sqrt{1-x^2}}+\frac2{\sqrt{1-x^2}}=0.\]
+By (a), $f$ is constant on $[0,1]$, and $f(0)=2\cdot\frac\pi2+\arccos1=\pi$.
+
+\Sol (a) Let $f(t)=t^{1/3}$, continuous on $[x,x+1]$ and differentiable on $(x,x+1)$ since $x>0$. By the MVT, for some $c\in(x,x+1)$,
+\[\sqrt[3]{x+1}-\sqrt[3]x=f'(c)\cdot1=\frac1{3c^{2/3}}.\]
+Since $x<c<x+1$, $\dfrac1{3(x+1)^{2/3}}<\dfrac1{3c^{2/3}}<\dfrac1{3x^{2/3}}$.
+
+(b) Multiply by $x^{2/3}>0$:
+\[\frac13\left(\frac x{x+1}\right)^{2/3}<x^{2/3}\left(\sqrt[3]{x+1}-\sqrt[3]x\right)<\frac13.\]
+The left side tends to $\frac13$, so by the squeeze theorem the limit is $\mathbf{\frac13}$.
+
+\Sol (a) $f$ is differentiable everywhere, so it is also continuous. $f'(x)>0$ for all $x$, so $f$ is strictly increasing and $f(c)>f(0)=0$ for all $c>0$. For $x>0$, the MVT on $[0,x]$ gives $f(x)=f(x)-f(0)=xf'(c)$ for some $c\in(0,x)$. Since $f(c)>0$, $0<f'(c)=\dfrac1{1+(f(c))^2}<1$. Hence $0<f(x)<x$.
+
+(b) With the same $c$, part (a) gives $0<f(c)<c<x$. So $(f(c))^2<x^2$, and
+\[f(x)=\frac x{1+(f(c))^2}>\frac x{1+x^2}.\]
+
+\Sol (a) $f(t)=e^t$ is continuous and differentiable everywhere.
+
+\emph{$x>0$:} the MVT on $[0,x]$ gives $e^x-1=xe^c$ with $0<c<x$. As $e^c>1$ and $x>0$, $xe^c>x$, so $e^x>1+x$.
+
+\emph{$x<0$:} the MVT on $[x,0]$ gives $1-e^x=(0-x)e^c$, so $e^x-1=xe^c$, with $x<c<0$. Now $e^c<1$, and multiplying by the negative number $x$ gives $xe^c>x$. So again $e^x>1+x$.
+
+(b) Take $x=\dfrac\pi e-1$, which is not $0$ since $\pi\ne e$. Then $e^{\pi/e-1}>\dfrac\pi e$. Multiply by $e$: $e^{\pi/e}>\pi$. Raise both (positive) sides to the power $e$: $e^\pi>\pi^e$.
+
+\Sol Let $m=\dfrac{f(b)-f(a)}{b-a}$, the gradient of the segment. Since $(c,f(c))$ is on the segment, the gradients from $a$ to $c$ and from $c$ to $b$ are both $m$. $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, so the MVT on $[a,c]$ and on $[c,b]$ gives $c_1\in(a,c)$ and $c_2\in(c,b)$ with
+\[f'(c_1)=m=f'(c_2).\]
+Since $f''$ exists on $(a,b)$, $f'$ is differentiable, and so continuous, on $[c_1,c_2]$. By Rolle's theorem applied to $f'$, $f''(d)=0$ for some $d\in(c_1,c_2)$.
+
+\Sol (a) Let $g(x)=f(x)+x-1$, continuous on $[0,1]$. $g(0)=-1<0$ and $g(1)=1>0$. By the IVT $g(a)=0$ for some $a\in(0,1)$, so $f(a)=1-a$.
+
+(b) Split the interval at $a$ and use the MVT on each piece. There are $p\in(0,a)$ and $q\in(a,1)$ with
+\[f'(p)=\frac{f(a)-f(0)}{a-0}=\frac{1-a}a,\qquad f'(q)=\frac{f(1)-f(a)}{1-a}=\frac{1-(1-a)}{1-a}=\frac a{1-a}.\]
+So $f'(p)f'(q)=1$, and $p<a<q$ means they are different.
+
+\Sol For $x>0$, $g'(x)=\dfrac{xf'(x)-f(x)}{x^2}$, so it is enough to show $f(x)<xf'(x)$. By the MVT on $[0,x]$, $f(x)=f(x)-f(0)=xf'(c)$ for some $c\in(0,x)$. Since $f'$ is strictly increasing and $c<x$, $f'(c)<f'(x)$, so $f(x)=xf'(c)<xf'(x)$. Hence $g'(x)>0$ for all $x>0$, and $g$ is strictly increasing.
+
+\section*{Sources}
+{\small
+``Classic'' marks a well-known textbook problem that I included from general knowledge, not from a particular page. The solutions were written for this set.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item UC Davis (D. Kouba): \url{https://www.math.ucdavis.edu/~kouba/CalcOneDIRECTORY/squeezedirectory/SqueezePrinciple.html} and \url{https://www.math.ucdavis.edu/~kouba/CalcOneDIRECTORY/imvtdirectory/IntermediateValueTheorem.html}
+\item CUHK MATH2050C: \url{https://www.math.cuhk.edu.hk/course_builder/2425/math2050c/2050%20Solution%204%202025.pdf}
+\item UConn Math 2141: \url{https://www2.math.uconn.edu/~solomon/math2141f19/Exam2PracticeProblems.pdf}
+\item Universal chord theorem: \url{https://en.wikipedia.org/wiki/Universal_chord_theorem} and \url{https://brilliant.org/wiki/intermediate-value-theorem/}
+\item IB Mathematics HL Paper 3 Calculus, May 2014 and May 2015
+\end{itemize}}
+\end{document}
